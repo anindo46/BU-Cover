@@ -30,7 +30,9 @@ html,body{height:100%}
 body{margin:0;font-family:var(--ui);color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45;
   -webkit-text-size-adjust:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mobonly{display:none}
+.pbar{display:none}
 img{max-width:100%}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--teal) 70%,white);outline-offset:2px}
 
@@ -161,13 +163,29 @@ input[type=range]{width:100%;accent-color:var(--navy)}
   .mnav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:500;color:var(--mut)}
   .mnav button svg{width:22px;height:22px}
   .mnav button[aria-selected="true"]{color:var(--navy);font-weight:600}
-  .sscroll{padding:14px}
+  .sscroll{padding:12px 10px}
   .brand-t span{display:none}
+  input[type=text],input[type=date],select{font-size:16px;height:48px}
+  .chip{min-height:48px;font-size:15px}
+  .btn{height:46px}
+  .btn.small{height:42px;font-size:14px}
+  .seg button{height:44px;font-size:15px}
+  .mrow,.mhead{grid-template-columns:1fr 104px 46px}
+  .mrow .x{height:48px;width:46px}
+  .dgrid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .swatches{grid-template-columns:repeat(4,1fr)}
+  .sec{padding:16px 0 18px}
+  .mobonly{display:flex}
+  .next{width:100%;margin-top:18px;height:50px;font-size:16px}
+  body.kb .mnav{display:none}
+  body.kb .shell{bottom:0}
+  .pbar{display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:10px 12px;background:#fff;border-top:1px solid var(--line);flex:none}
+  .pbar .btn{height:48px;font-size:16px}
+  .stoolbar{height:44px}
 }
 @media (max-width:420px){
   .grid2{grid-template-columns:1fr}
-  .mrow{grid-template-columns:1fr 96px 38px}
-  .mhead{grid-template-columns:1fr 96px 38px}
+  .mrow,.mhead{grid-template-columns:1fr 92px 46px}
   .dgrid{gap:8px}
   .btn.primary .lbl{display:none}
   .btn.primary{padding:0 12px}
@@ -508,6 +526,8 @@ input[type=range]{width:100%;accent-color:var(--navy)}
           </datalist>
         </div>
 
+        <button class="btn primary next mobonly" type="button" data-go="design">Next: choose a design</button>
+
         <details class="tips">
           <summary>How to save the PDF</summary>
           <ol>
@@ -564,6 +584,8 @@ input[type=range]{width:100%;accent-color:var(--navy)}
             <label class="switch"><input type="checkbox" id="optCr"><i></i></label></div>
         </div>
 
+        <button class="btn primary next mobonly" type="button" data-go="preview">See my cover page</button>
+
         <div style="padding-top:16px">
           <button class="btn" type="button" id="btnReset">Clear everything and start again</button>
         </div>
@@ -585,6 +607,10 @@ input[type=range]{width:100%;accent-color:var(--navy)}
       <div class="sheet" id="sheet">
         <div class="page-scale" id="pageScale"></div>
       </div>
+    </div>
+    <div class="pbar">
+      <button class="btn" type="button" data-go="details">Edit</button>
+      <button class="btn primary" type="button" id="btnPrint2">Save as PDF</button>
     </div>
   </section>
 </main>
@@ -1253,6 +1279,14 @@ function doPrint(){
   if(document.fonts && document.fonts.ready){ document.fonts.ready.then(go); } else { go(); }
 }
 $('#btnPrint').addEventListener('click', doPrint);
+$('#btnPrint2').addEventListener('click', doPrint);
+$$('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ setTab(b.getAttribute('data-go')); }); });
+(function(){
+  var mq = window.matchMedia('(max-width:1019px)');
+  function isText(el){ return el && el.tagName === 'INPUT' && (el.type === 'text' || el.type === 'date'); }
+  document.addEventListener('focusin', function(e){ if(mq.matches && isText(e.target)) document.body.classList.add('kb'); });
+  document.addEventListener('focusout', function(){ setTimeout(function(){ if(!isText(document.activeElement)) document.body.classList.remove('kb'); }, 120); });
+})();
 window.addEventListener('beforeprint', function(){ fitPage(); });
 document.addEventListener('keydown', function(e){
   if((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 'P')){ e.preventDefault(); doPrint(); }
