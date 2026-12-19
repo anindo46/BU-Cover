@@ -7,7 +7,7 @@
 <meta name="description" content="Make a clean, formal A4 cover page for your University of Barishal assignment, lab report, term paper or project. Pick your department and teacher, choose a design and theme, then print or save as PDF.">
 <meta name="theme-color" content="#1c1a5e">
 <meta property="og:title" content="Cover Page Maker for University of Barishal">
-<meta property="og:description" content="Formal A4 cover pages for assignments, lab reports and project reports. Made by Anindo Paul Sourav.">
+<meta property="og:description" content="Formal A4 cover pages for assignments, lab reports and project reports. Made by Anindo Paul Sourav, Department of Geology and Mining.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -149,10 +149,36 @@ input[type=range]{width:100%;accent-color:var(--navy)}
 .sheet{margin:auto;position:relative;flex:none;box-shadow:0 2px 4px rgba(23,32,58,.18),0 14px 40px rgba(23,32,58,.22);background:#fff}
 .page-scale{position:absolute;left:0;top:0;transform-origin:0 0}
 
-#toast{position:fixed;left:50%;bottom:calc(var(--nav) + 78px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:92vw;background:#1c1a5e;color:#fff;padding:12px 16px;border-radius:10px;font-size:14px;z-index:60;box-shadow:0 6px 24px rgba(0,0,0,.3);display:none}
+#toast{position:fixed;left:50%;bottom:calc(var(--nav) + 78px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:92vw;background:#1c1a5e;color:#fff;padding:12px 16px;border-radius:10px;font-size:14px;z-index:80;box-shadow:0 6px 24px rgba(0,0,0,.3);display:none}
 #toast.on{display:block}
 @media (min-width:1020px){#toast{bottom:28px}}
 .btn[disabled]{opacity:.7;cursor:progress}
+/* export menu + user counter */
+.btn .chev{width:14px;height:14px}
+.ucount{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font-size:12.5px;white-space:nowrap;flex:none}
+.ucount[hidden]{display:none}
+.ucount svg{width:15px;height:15px;flex:none;opacity:.9}
+.ucount b{font-weight:600;font-variant-numeric:tabular-nums}
+.ucount .ul{color:#c6c8ee}
+.credit .cdept{display:block;color:var(--ink);font-weight:500}
+.credit .cuni{display:block}
+.xback{position:fixed;inset:0;z-index:48;background:transparent}
+.xmenu{position:fixed;z-index:50;right:max(14px,env(safe-area-inset-right,0px));top:calc(var(--top) + env(safe-area-inset-top,0px) + 6px);width:296px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px rgba(23,32,58,.28);padding:6px}
+.xmenu[hidden],.xback[hidden]{display:none}
+.xhead{display:none}
+.xitem{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;background:none;border-radius:9px;text-align:left}
+.xitem:hover,.xitem:focus-visible{background:var(--soft)}
+.xitem svg{width:24px;height:24px;flex:none;color:var(--navy)}
+.xitem b{display:block;font-weight:600;font-size:14.5px}
+.xitem small{display:block;color:var(--mut);font-size:12.5px}
+@media (max-width:1019px){
+  .xback{background:rgba(23,32,58,.45)}
+  .xmenu{left:0;right:0;top:auto;bottom:0;width:auto;border-radius:16px 16px 0 0;padding:8px 10px calc(12px + env(safe-area-inset-bottom,0px))}
+  .xhead{display:block;text-align:center;font-weight:600;color:var(--navy);padding:6px 0 8px}
+  .xitem{padding:14px 12px}
+}
+@media (max-width:560px){ .ucount .ul{display:none} }
+
 /* mobile nav */
 .mnav{display:none}
 
@@ -398,15 +424,12 @@ input[type=range]{width:100%;accent-color:var(--navy)}
    PRINT — only the A4 cover is printed
    ============================================================ */
 @page{size:A4;margin:0}
+#printHost{position:fixed;left:0;top:0;width:210mm;height:297mm;z-index:-1;visibility:hidden;pointer-events:none;background:#fff}
 @media print{
-  html,body{height:auto!important;background:#fff!important;overflow:visible!important}
-  .top,.panel,.mnav,.stoolbar{display:none!important}
-  .shell{position:static!important;display:block!important}
-  .stage{display:block!important;position:static!important;background:#fff!important}
-  .sscroll{display:block!important;padding:0!important;overflow:visible!important}
-  .sheet{width:210mm!important;height:297mm!important;margin:0!important;box-shadow:none!important;overflow:hidden;page-break-after:avoid;break-after:avoid}
-  .page-scale{transform:none!important;position:static!important}
-  .page{width:210mm!important;height:297mm!important}
+  html,body{height:auto!important;background:#fff!important;overflow:visible!important;margin:0!important;padding:0!important}
+  body.printing>*:not(#printHost){display:none!important}
+  body.printing #printHost{display:block!important;position:static!important;visibility:visible!important;z-index:auto!important;width:210mm!important;height:296.5mm!important;overflow:hidden!important;margin:0!important;page-break-after:avoid;break-after:avoid}
+  body.printing #printHost .page{width:210mm!important;height:297mm!important}
 }
 </style>
 </head>
@@ -418,13 +441,18 @@ input[type=range]{width:100%;accent-color:var(--navy)}
     <img class="brand-logo" src="assets/logo.png" alt="University of Barishal logo">
     <div class="brand-t">
       <b>Cover Page Maker</b>
-      <span>University of Barishal &middot; made by Anindo</span>
+      <span>Anindo Paul Sourav &middot; Dept. of Geology and Mining</span>
     </div>
   </div>
   <div class="top-sp"></div>
-  <button class="btn primary" id="btnPrint" type="button" aria-label="Download PDF">
+  <div class="ucount" id="ucount" hidden title="People who have used this tool">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <b id="ucountN">0</b><span class="ul">users</span>
+  </div>
+  <button class="btn primary" id="btnExport" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Export">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
-    <span class="lbl">Download PDF</span>
+    <span class="lbl">Export</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
   </button>
 </header>
 
@@ -534,11 +562,13 @@ input[type=range]{width:100%;accent-color:var(--navy)}
 
         <button class="btn primary next mobonly" type="button" data-go="design">Next: choose a design</button>
 
-        <p class="hint" style="margin-top:16px">Download PDF saves a ready A4 file straight to your device. No printing step.</p>
+        <p class="hint" style="margin-top:16px">Use <b>Export</b> at the top to download a PDF, download a Word file, or print. Both files are full A4.</p>
 
         <div class="credit">
           <img src="assets/logo.png" alt="">
-          <div>Designed &amp; developed by <b>Anindo Paul Sourav</b><br>for the students of University of Barishal.</div>
+          <div>Designed &amp; developed by <b>Anindo Paul Sourav</b>
+            <span class="cdept">Department of Geology and Mining</span>
+            <span class="cuni">University of Barishal</span></div>
         </div>
       </div>
 
@@ -608,7 +638,7 @@ input[type=range]{width:100%;accent-color:var(--navy)}
     </div>
     <div class="pbar">
       <button class="btn" type="button" data-go="details">Edit</button>
-      <button class="btn primary" type="button" id="btnPrint2">Download PDF</button>
+      <button class="btn primary" type="button" id="btnExport2" aria-haspopup="menu" aria-expanded="false">Export</button>
     </div>
   </section>
 </main>
@@ -622,6 +652,19 @@ input[type=range]{width:100%;accent-color:var(--navy)}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Preview</button>
 </nav>
 
+<div class="xback" id="xback" hidden></div>
+<div class="xmenu" id="xmenu" role="menu" aria-label="Export options" hidden>
+  <div class="xhead">Export your cover page</div>
+  <button class="xitem" type="button" role="menuitem" data-x="pdf">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="M9.5 14.5L12 17l2.5-2.5"/></svg>
+    <span><b>Download PDF</b><small>Full A4 page, saved to your device</small></span></button>
+  <button class="xitem" type="button" role="menuitem" data-x="docx">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5l1.4 5 2.1-4.5 2.1 4.5 1.4-5"/></svg>
+    <span><b>Download Word</b><small>.docx, full A4 page</small></span></button>
+  <button class="xitem" type="button" role="menuitem" data-x="print">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg>
+    <span><b>Print</b><small>Open the print dialog (A4)</small></span></button>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="data.js"></script>
 <script src="logo-data.js"></script>
@@ -976,7 +1019,7 @@ function pageHTML(s, d, o){
   var h = '<div class="page" data-font="'+esc(s.font)+'" data-design="'+esc(s.design)+'" style="'+style+'">';
   if(d.wm) h += '<img class="wm" src="'+LOGO+'" alt="">';
   h += inner;
-  if(d.credit) h += '<div class="cr">Cover made with Cover Page Maker by Anindo Paul Sourav</div>';
+  if(d.credit) h += '<div class="cr">Cover made with Cover Page Maker by Anindo Paul Sourav, Department of Geology and Mining, University of Barishal</div>';
   return h + '</div>';
 }
 
@@ -1294,60 +1337,223 @@ function waitImages(root){
     return new Promise(function(res){ im.onload = im.onerror = res; });
   }));
 }
-function fileName(){
+function fileBase(){
   var d = compute(S);
   var parts = [d.typeLabel, d.courseCode || '', d.group ? (d.stu.group || 'Group') : d.stu.name, d.stu.roll];
   var n = parts.filter(Boolean).join('_').replace(/[^A-Za-z0-9\u0980-\u09FF._-]+/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'');
-  return (n || 'Cover_Page') + '.pdf';
+  return (n || 'Cover_Page').slice(0, 120);
 }
-function buildPDF(){
-  var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+function fileName(ext){ return fileBase() + '.' + ext; }
+function nextFrame(){ return new Promise(function(r){ requestAnimationFrame(function(){ requestAnimationFrame(r); }); }); }
+function fontsReady(){ return (document.fonts && document.fonts.ready) ? document.fonts.ready.catch(function(){}) : Promise.resolve(); }
+
+/* Draw the cover into a canvas. Tries a sharp scale first and falls back to
+   smaller ones if the device runs out of memory. */
+function snap(page, scales){
+  return window.html2canvas(page, {
+    scale:scales[0], backgroundColor:'#ffffff', useCORS:true, logging:false,
+    width:page.offsetWidth, height:page.offsetHeight,
+    windowWidth:page.offsetWidth, windowHeight:page.offsetHeight, scrollX:0, scrollY:0
+  }).then(function(c){
+    if(!c || !c.width || !c.height) throw new Error('empty canvas');
+    return c;
+  }).catch(function(e){
+    if(scales.length > 1) return snap(page, scales.slice(1));
+    throw e;
+  });
+}
+function renderCanvas(){
   var host;
-  return ready.then(function(){
+  return fontsReady().then(function(){
     host = document.createElement('div');
     host.style.cssText = 'position:fixed;left:0;top:0;width:210mm;height:297mm;z-index:-1;pointer-events:none;background:#fff';
     host.innerHTML = pageHTML(S, compute(S));
     document.body.appendChild(host);
+    return fontsReady();
+  }).then(function(){
+    return waitImages(host);
+  }).then(nextFrame).then(function(){
     var page = host.firstChild;
     fitEl(page);
-    return waitImages(host).then(function(){
-      return window.html2canvas(page, {
-        scale:3, backgroundColor:'#ffffff', useCORS:true, logging:false,
-        width:page.offsetWidth, height:page.offsetHeight,
-        windowWidth:page.offsetWidth, windowHeight:page.offsetHeight, scrollX:0, scrollY:0
-      });
-    });
+    return snap(page, [3, 2, 1.5, 1]);
   }).then(function(canvas){
     host.remove();
-    var J = window.jspdf.jsPDF;
-    var pdf = new J({ unit:'mm', format:'a4', orientation:'portrait', compress:true });
-    pdf.setProperties({ title: fileName().replace(/\.pdf$/,''), author: 'Cover Page Maker by Anindo Paul Sourav' });
-    pdf.addImage(canvas.toDataURL('image/jpeg', 0.96), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
-    return pdf;
+    return canvas;
   }).catch(function(e){ if(host && host.parentNode) host.remove(); throw e; });
 }
-function setBusy(on){
-  busy = on;
-  [$('#btnPrint'), $('#btnPrint2')].forEach(function(b){
-    b.disabled = on;
-    var l = b.querySelector('.lbl'), t = on ? 'Preparing PDF…' : 'Download PDF';
-    if(l) l.textContent = t; else b.textContent = t;
+
+function makePDF(canvas){
+  var J = window.jspdf.jsPDF;
+  var pdf = new J({ unit:'mm', format:'a4', orientation:'portrait', compress:true });
+  pdf.setProperties({ title: fileBase(), author: 'Cover Page Maker by Anindo Paul Sourav' });
+  pdf.addImage(canvas.toDataURL('image/jpeg', 0.96), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+  return pdf;
+}
+
+/* ---- Word (.docx): a real A4 file with the cover page filling the whole sheet ---- */
+var CRC_T = null;
+function crc32(u8){
+  if(!CRC_T){
+    CRC_T = new Uint32Array(256);
+    for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++) c = (c&1) ? (0xEDB88320 ^ (c>>>1)) : (c>>>1); CRC_T[n] = c>>>0; }
+  }
+  var crc = 0xFFFFFFFF;
+  for(var i=0;i<u8.length;i++) crc = CRC_T[(crc ^ u8[i]) & 255] ^ (crc >>> 8);
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function utf8(str){
+  if(window.TextEncoder) return new TextEncoder().encode(str);
+  var e = unescape(encodeURIComponent(str)), a = new Uint8Array(e.length);
+  for(var i=0;i<e.length;i++) a[i] = e.charCodeAt(i);
+  return a;
+}
+function zipStore(files){
+  var d = new Date();
+  var tm = ((d.getHours()<<11) | (d.getMinutes()<<5) | (d.getSeconds()>>1)) & 0xFFFF;
+  var dt = (((d.getFullYear()-1980)<<9) | ((d.getMonth()+1)<<5) | d.getDate()) & 0xFFFF;
+  var parts = [], cen = [], off = 0, cenSize = 0;
+  files.forEach(function(f){
+    var nm = utf8(f.name), data = f.data, crc = crc32(data);
+    var lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint16(6,0x0800,true); lh.setUint16(8,0,true);
+    lh.setUint16(10,tm,true); lh.setUint16(12,dt,true); lh.setUint32(14,crc,true);
+    lh.setUint32(18,data.length,true); lh.setUint32(22,data.length,true); lh.setUint16(26,nm.length,true); lh.setUint16(28,0,true);
+    parts.push(lh.buffer, nm, data);
+    var ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true); ch.setUint16(4,20,true); ch.setUint16(6,20,true); ch.setUint16(8,0x0800,true); ch.setUint16(10,0,true);
+    ch.setUint16(12,tm,true); ch.setUint16(14,dt,true); ch.setUint32(16,crc,true);
+    ch.setUint32(20,data.length,true); ch.setUint32(24,data.length,true); ch.setUint16(28,nm.length,true);
+    ch.setUint16(30,0,true); ch.setUint16(32,0,true); ch.setUint16(34,0,true); ch.setUint16(36,0,true); ch.setUint32(38,0,true); ch.setUint32(42,off,true);
+    cen.push(ch.buffer, nm);
+    cenSize += 46 + nm.length;
+    off += 30 + nm.length + data.length;
   });
+  var end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true); end.setUint16(4,0,true); end.setUint16(6,0,true);
+  end.setUint16(8,files.length,true); end.setUint16(10,files.length,true);
+  end.setUint32(12,cenSize,true); end.setUint32(16,off,true); end.setUint16(20,0,true);
+  return new Blob(parts.concat(cen, [end.buffer]), { type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+function buildDocx(canvas){
+  var b64 = canvas.toDataURL('image/jpeg', 0.93).split(',')[1];
+  var bin = atob(b64), img = new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) img[i] = bin.charCodeAt(i);
+
+  var W = 7560000, H = 10692000;            /* 210 x 297 mm in EMU */
+  var NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"';
+  var X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  var doc = X + '<w:document ' + NS + '><w:body><w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr><w:r><w:rPr><w:sz w:val="2"/></w:rPr><w:drawing>'
+    + '<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="1" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">'
+    + '<wp:simplePos x="0" y="0"/>'
+    + '<wp:positionH relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionH>'
+    + '<wp:positionV relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionV>'
+    + '<wp:extent cx="'+W+'" cy="'+H+'"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/>'
+    + '<wp:docPr id="1" name="Cover page" descr="Cover page"/>'
+    + '<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>'
+    + '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic>'
+    + '<pic:nvPicPr><pic:cNvPr id="0" name="cover.jpg"/><pic:cNvPicPr/></pic:nvPicPr>'
+    + '<pic:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+    + '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+W+'" cy="'+H+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
+    + '</pic:pic></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r></w:p>'
+    + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="0" w:right="0" w:bottom="0" w:left="0" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr>'
+    + '</w:body></w:document>';
+  var types = X + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/>'
+    + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+    + '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>';
+  var rels = X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>';
+  var docRels = X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/cover.jpg"/></Relationships>';
+  var iso = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+  var core = X + '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
+    + '<dc:title>' + esc(fileBase()) + '</dc:title><dc:creator>Cover Page Maker by Anindo Paul Sourav</dc:creator>'
+    + '<dcterms:created xsi:type="dcterms:W3CDTF">' + iso + '</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">' + iso + '</dcterms:modified></cp:coreProperties>';
+
+  return zipStore([
+    { name:'[Content_Types].xml',          data:utf8(types) },
+    { name:'_rels/.rels',                  data:utf8(rels) },
+    { name:'word/document.xml',            data:utf8(doc) },
+    { name:'word/_rels/document.xml.rels', data:utf8(docRels) },
+    { name:'word/media/cover.jpg',         data:img },
+    { name:'docProps/core.xml',            data:utf8(core) }
+  ]);
+}
+function saveBlob(blob, name){
+  var url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name; a.style.display = 'none';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ a.remove(); URL.revokeObjectURL(url); }, 4000);
+}
+
+/* ---- busy state + export menu ---- */
+function setBusy(on, text){
+  busy = on;
+  [$('#btnExport'), $('#btnExport2')].forEach(function(b){
+    b.disabled = on;
+    var l = b.querySelector('.lbl') || b;
+    if(b._t == null) b._t = l.textContent;
+    l.textContent = on ? (text || 'Preparing…') : b._t;
+  });
+}
+function doExport(kind){
+  if(busy) return;
+  if(!window.html2canvas){ toast('Export tools did not load. Check your internet and refresh the page.', 5000); return; }
+  if(kind === 'pdf' && !(window.jspdf && window.jspdf.jsPDF)){ toast('PDF tool did not load. Check your internet and refresh the page.', 5000); return; }
+  setBusy(true, kind === 'pdf' ? 'Preparing PDF…' : 'Preparing Word…');
+  renderCanvas().then(function(canvas){
+    if(kind === 'pdf'){ makePDF(canvas).save(fileName('pdf')); toast('PDF downloaded'); }
+    else { saveBlob(buildDocx(canvas), fileName('docx')); toast('Word file downloaded'); }
+  }).catch(function(e){
+    if(window.console) console.error(e);
+    toast('Could not make the file. Please try again.', 5000);
+  }).then(function(){ setBusy(false); });
+}
+
+/* ---- Print: a dedicated A4 page, so nothing else can leak onto the paper ---- */
+var printHost = null, printTitle = null;
+function cleanupPrint(){
+  if(printHost && printHost.parentNode) printHost.remove();
+  printHost = null;
+  document.body.classList.remove('printing');
+  if(printTitle != null){ document.title = printTitle; printTitle = null; }
+}
+function preparePrint(){
+  cleanupPrint();
+  var host = document.createElement('div');
+  host.id = 'printHost';
+  host.innerHTML = pageHTML(S, compute(S));
+  document.body.appendChild(host);
+  printHost = host;
+  fitEl(host.firstChild);
+  document.body.classList.add('printing');
+  printTitle = document.title; document.title = fileBase();
 }
 function doPrint(){
   if(busy) return;
-  if(!window.html2canvas || !window.jspdf){ toast('PDF tools did not load. Check your internet and refresh the page.', 5000); return; }
-  setBusy(true);
-  buildPDF().then(function(pdf){
-    pdf.save(fileName());
-    toast('PDF downloaded');
-  }).catch(function(e){
-    if(window.console) console.error(e);
-    toast('Could not make the PDF. Please try again.', 5000);
-  }).then(function(){ setBusy(false); });
+  try{ preparePrint(); window.print(); }
+  catch(e){ if(window.console) console.error(e); cleanupPrint(); toast('Could not open the print dialog.', 4000); }
 }
-$('#btnPrint').addEventListener('click', doPrint);
-$('#btnPrint2').addEventListener('click', doPrint);
+
+var xm = $('#xmenu'), xb = $('#xback');
+function menuBtns(){ return [$('#btnExport'), $('#btnExport2')]; }
+function closeMenu(){
+  xm.hidden = true; xb.hidden = true;
+  menuBtns().forEach(function(b){ b.setAttribute('aria-expanded','false'); });
+}
+function toggleMenu(){
+  if(busy) return;
+  if(!xm.hidden){ closeMenu(); return; }
+  xm.hidden = false; xb.hidden = false;
+  menuBtns().forEach(function(b){ b.setAttribute('aria-expanded','true'); });
+  var f = xm.querySelector('.xitem'); if(f) f.focus();
+}
+menuBtns().forEach(function(b){ b.addEventListener('click', toggleMenu); });
+xb.addEventListener('click', closeMenu);
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !xm.hidden){ closeMenu(); menuBtns()[0].focus(); } });
+xm.addEventListener('click', function(e){
+  var it = e.target.closest('.xitem'); if(!it) return;
+  var k = it.getAttribute('data-x');
+  closeMenu();
+  if(k === 'print') doPrint(); else doExport(k);
+});
 $$('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ setTab(b.getAttribute('data-go')); }); });
 (function(){
   var mq = window.matchMedia('(max-width:1019px)');
@@ -1355,7 +1561,8 @@ $$('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ set
   document.addEventListener('focusin', function(e){ if(mq.matches && isText(e.target)) document.body.classList.add('kb'); });
   document.addEventListener('focusout', function(){ setTimeout(function(){ if(!isText(document.activeElement)) document.body.classList.remove('kb'); }, 120); });
 })();
-window.addEventListener('beforeprint', function(){ fitPage(); });
+window.addEventListener('beforeprint', function(){ if(!printHost){ try{ preparePrint(); }catch(e){} } });
+window.addEventListener('afterprint', function(){ var h = printHost; setTimeout(function(){ if(printHost === h) cleanupPrint(); }, 500); });
 
 /* ------------------------------------------------------------
    Sync UI from state, init
@@ -1372,14 +1579,58 @@ function syncAll(){
   $('#optWm').checked = S.wm; $('#optFac').checked = S.fac; $('#optBn').checked = S.bn; $('#optCr').checked = S.cr;
 }
 
+/* ------------------------------------------------------------
+   Small user counter (counts each browser once, on first use)
+------------------------------------------------------------ */
+var CNT = { base:'https://abacus.jasoncameron.dev', ns:'bu-cover-page-maker-anindo', key:'users', flag:'bu-cover-maker:counted', cache:'bu-cover-maker:count' };
+function shortNum(n){
+  n = +n; if(!isFinite(n) || n < 0) return '';
+  if(n < 1000) return String(Math.floor(n));
+  if(n < 10000) return (Math.floor(n/100)/10).toFixed(1).replace(/\.0$/,'') + 'K';
+  if(n < 1000000) return Math.floor(n/1000) + 'K';
+  return (Math.floor(n/100000)/10).toFixed(1).replace(/\.0$/,'') + 'M';
+}
+function showCount(n){
+  var t = shortNum(n); if(!t) return;
+  $('#ucountN').textContent = t;
+  $('#ucount').title = Number(n).toLocaleString('en-US') + ' people have used this tool';
+  $('#ucount').hidden = false;
+  try{ localStorage.setItem(CNT.cache, String(n)); }catch(e){}
+}
+function cnt(path){
+  if(!window.fetch) return Promise.reject(new Error('no fetch'));
+  var ctl = window.AbortController ? new AbortController() : null;
+  var tm = setTimeout(function(){ if(ctl) ctl.abort(); }, 8000);
+  return fetch(CNT.base + path + '/' + CNT.ns + '/' + CNT.key, { cache:'no-store', signal: ctl ? ctl.signal : undefined })
+    .then(function(r){ clearTimeout(tm); if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); });
+}
+function countInit(){
+  var cached = null, done = false;
+  try{ cached = localStorage.getItem(CNT.cache); done = localStorage.getItem(CNT.flag) === '1'; }catch(e){}
+  if(cached != null && cached !== '') showCount(+cached);
+  cnt('/get').then(function(j){ if(j && j.value != null) showCount(j.value); }).catch(function(){});
+  if(done) return;
+  var fired = false;
+  function once(){
+    if(fired) return; fired = true;
+    ['pointerdown','keydown','input'].forEach(function(ev){ document.removeEventListener(ev, once, true); });
+    cnt('/hit').then(function(j){
+      try{ localStorage.setItem(CNT.flag, '1'); }catch(e){}
+      if(j && j.value != null) showCount(j.value);
+    }).catch(function(){});
+  }
+  ['pointerdown','keydown','input'].forEach(function(ev){ document.addEventListener(ev, once, true); });
+}
+
 load();
 syncAll();
 renderPreview();
 setTab('details');
+countInit();
 if(document.fonts && document.fonts.ready){
   document.fonts.ready.then(function(){ renderPreview(); layoutThumbs(); });
 }
-window.__BU = { get state(){ return S; }, set state(v){ S = v; syncAll(); renderPreview(); }, renderPreview:renderPreview, setTab:setTab, renderDesignPane:renderDesignPane, compute:compute, buildPDF:buildPDF };
+window.__BU = { get state(){ return S; }, set state(v){ S = v; syncAll(); renderPreview(); }, renderPreview:renderPreview, setTab:setTab, renderDesignPane:renderDesignPane, compute:compute, renderCanvas:renderCanvas, buildDocx:buildDocx };
 })();
 </script>
 </body>
