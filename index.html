@@ -149,6 +149,10 @@ input[type=range]{width:100%;accent-color:var(--navy)}
 .sheet{margin:auto;position:relative;flex:none;box-shadow:0 2px 4px rgba(23,32,58,.18),0 14px 40px rgba(23,32,58,.22);background:#fff}
 .page-scale{position:absolute;left:0;top:0;transform-origin:0 0}
 
+#toast{position:fixed;left:50%;bottom:calc(var(--nav) + 78px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:92vw;background:#1c1a5e;color:#fff;padding:12px 16px;border-radius:10px;font-size:14px;z-index:60;box-shadow:0 6px 24px rgba(0,0,0,.3);display:none}
+#toast.on{display:block}
+@media (min-width:1020px){#toast{bottom:28px}}
+.btn[disabled]{opacity:.7;cursor:progress}
 /* mobile nav */
 .mnav{display:none}
 
@@ -198,8 +202,7 @@ input[type=range]{width:100%;accent-color:var(--navy)}
 .page{
   --c1:#1c1a5e;--c2:#0a8f90;--ts:1;--fit:1;
   --ink:#151a26;--mut:#596073;
-  --line:color-mix(in srgb,var(--c1) 24%,white);
-  --tint:color-mix(in srgb,var(--c1) 6%,white);
+  --line:#cfd0e0;--tint:#f1f1f7;
   position:relative;width:210mm;height:297mm;background:#fff;overflow:hidden;color:var(--ink);
   font-family:var(--fb);font-size:calc(10.5pt * var(--ts) * var(--fit));line-height:1.35;
   -webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left;
@@ -214,7 +217,8 @@ input[type=range]{width:100%;accent-color:var(--navy)}
 .page .col>*{flex:none}
 .page .col>.sp{flex:1 1 0}
 .page .logo{display:block;height:7.6em;width:auto}
-.page .wm{position:absolute;left:50%;top:52%;width:128mm;height:auto;transform:translate(-50%,-50%);opacity:.065;z-index:0;pointer-events:none}
+.page .wm{position:absolute;left:45mm;top:86mm;width:120mm;height:128mm;object-fit:contain;opacity:.065;z-index:0;pointer-events:none}
+.page[data-design="panel"] .cr{bottom:10.6mm!important}
 .page .cr{position:absolute;left:0;right:0;bottom:3.2mm;text-align:center;font-size:.62em;color:var(--mut);z-index:3;font-family:var(--fb)}
 .page .blank{display:inline-block;width:11em;max-width:100%;height:1.15em;border-bottom:.07em dotted #8a92a6;vertical-align:bottom}
 .page .blank.wide{width:24em}
@@ -295,8 +299,8 @@ input[type=range]{width:100%;accent-color:var(--navy)}
 .tpl-side .s-band{position:absolute;left:0;top:0;bottom:0;width:30mm;background:var(--c1);border-right:2.2mm solid var(--c2);display:flex;flex-direction:column;align-items:center;padding:12mm 0 12mm}
 .tpl-side .s-tile{background:#fff;border-radius:.8em;padding:.5em;width:23mm;display:flex;justify-content:center;flex:none}
 .tpl-side .s-tile .logo{height:6.4em}
-.tpl-side .s-vert{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
-.tpl-side .s-vert span{writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;font-family:var(--fh);font-weight:var(--hw);font-size:2.1em;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.tpl-side .s-vert{flex:1;position:relative;width:100%;min-height:0}
+.tpl-side .s-vert span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);color:#fff;font-family:var(--fh);font-weight:var(--hw);font-size:2.1em;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
 .tpl-side .s-main{position:absolute;left:32.2mm;right:0;top:0;bottom:0;padding:15mm 15mm 13mm 14mm;display:flex;flex-direction:column}
 .tpl-side .s-main>*{flex:none}
 .tpl-side .s-main>.sp{flex:1 1 0}
@@ -352,7 +356,9 @@ input[type=range]{width:100%;accent-color:var(--navy)}
 .tpl-panel .h-sub{margin-top:.15em}
 .tpl-panel .p-dept{font-family:var(--fh);font-weight:var(--hw);font-size:1.45em;color:var(--c1);margin-top:.7em}
 .tpl-panel .p-fac{color:var(--mut)}
-.tpl-panel .p-rib{background:var(--c1);color:#fff;font-family:var(--fh);font-weight:var(--hw);font-size:2.1em;letter-spacing:.14em;text-transform:uppercase;padding:.3em 2.3em;clip-path:polygon(0 0,100% 0,96.5% 50%,100% 100%,0 100%,3.5% 50%)}
+.tpl-panel .p-rib{position:relative;color:#fff;font-family:var(--fh);font-weight:var(--hw);font-size:2.1em;letter-spacing:.14em;text-transform:uppercase;padding:.3em 2.3em}
+.tpl-panel .p-rib .rb{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.tpl-panel .p-rib span{position:relative;display:block}
 .tpl-panel .t-on{margin-top:.7em}
 .tpl-panel .t-pre{margin-top:.7em}
 .tpl-panel .t-title{font-size:1.95em;margin-top:.2em}
@@ -364,7 +370,7 @@ input[type=range]{width:100%;accent-color:var(--navy)}
 .tpl-panel .p-date span{color:var(--mut);font-weight:400}
 
 /* ---------- 6. SPLIT (colour block with curved edge) ---------- */
-.tpl-split .x-top{background:var(--c1);color:#fff;min-height:122mm;clip-path:ellipse(118% 100% at 50% 0);padding:13mm 17mm 0;display:flex;flex-direction:column;flex:none}
+.tpl-split .x-top{background:var(--c1);color:#fff;min-height:122mm;border-radius:0 0 50% 50% / 0 0 11mm 11mm;padding:13mm 17mm 0;display:flex;flex-direction:column;flex:none}
 .tpl-split .x-top>*{flex:none}
 .tpl-split .x-top>.sp{flex:1 1 0}
 .tpl-split .x-h{display:flex;align-items:center;gap:1.3em;margin-bottom:1.6em}
@@ -374,7 +380,7 @@ input[type=range]{width:100%;accent-color:var(--navy)}
 .tpl-split .h-bn{color:#fff;opacity:.92;font-size:1.1em;margin-top:.1em}
 .tpl-split .h-sub{color:#d7d9f5}
 .tpl-split .x-type{font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:1.05em;color:#fff;opacity:.88;display:flex;align-items:center;gap:.8em}
-.tpl-split .x-type::before{content:"";width:3em;height:.2em;background:var(--c2);filter:brightness(1.25) saturate(1.1)}
+.tpl-split .x-type::before{content:"";width:3em;height:.2em;background:var(--c2)}
 .tpl-split .t-on{color:#e0e2f8;margin-top:.7em}
 .tpl-split .t-pre{color:#e0e2f8;margin-top:.6em;font-size:1.08em}
 .tpl-split .t-title{color:#fff;font-size:2.65em;margin-top:.12em}
@@ -416,9 +422,9 @@ input[type=range]{width:100%;accent-color:var(--navy)}
     </div>
   </div>
   <div class="top-sp"></div>
-  <button class="btn primary" id="btnPrint" type="button" aria-label="Print or save as PDF">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7" rx="1"/><path d="M6 17H4a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/></svg>
-    <span class="lbl">Print / Save PDF</span>
+  <button class="btn primary" id="btnPrint" type="button" aria-label="Download PDF">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
+    <span class="lbl">Download PDF</span>
   </button>
 </header>
 
@@ -528,15 +534,7 @@ input[type=range]{width:100%;accent-color:var(--navy)}
 
         <button class="btn primary next mobonly" type="button" data-go="design">Next: choose a design</button>
 
-        <details class="tips">
-          <summary>How to save the PDF</summary>
-          <ol>
-            <li>Tap <b>Print / Save PDF</b> at the top.</li>
-            <li>Choose <b>Save as PDF</b> as the printer.</li>
-            <li>Paper size <b>A4</b>, margins <b>None</b>, scale <b>100%</b>.</li>
-            <li>Turn on <b>Background graphics</b> if your browser shows that option.</li>
-          </ol>
-        </details>
+        <p class="hint" style="margin-top:16px">Download PDF saves a ready A4 file straight to your device. No printing step.</p>
 
         <div class="credit">
           <img src="assets/logo.png" alt="">
@@ -572,8 +570,8 @@ input[type=range]{width:100%;accent-color:var(--navy)}
 
         <div class="sec">
           <h2>Finishing</h2>
-          <label class="fld" style="margin-bottom:6px"><span class="l">Text size <em id="tsVal">100%</em></span>
-            <input type="range" id="tsRange" min="85" max="115" step="1" value="100"></label>
+          <label class="fld" style="margin-bottom:6px"><span class="l">Text size <em id="tsVal">115%</em></span>
+            <input type="range" id="tsRange" min="85" max="115" step="1" value="115"></label>
           <div class="tog"><div>Logo watermark<small>Faint logo behind the content</small></div>
             <label class="switch"><input type="checkbox" id="optWm"><i></i></label></div>
           <div class="tog"><div>Faculty name<small>Shown under the university name</small></div>
@@ -610,7 +608,7 @@ input[type=range]{width:100%;accent-color:var(--navy)}
     </div>
     <div class="pbar">
       <button class="btn" type="button" data-go="details">Edit</button>
-      <button class="btn primary" type="button" id="btnPrint2">Save as PDF</button>
+      <button class="btn primary" type="button" id="btnPrint2">Download PDF</button>
     </div>
   </section>
 </main>
@@ -624,7 +622,11 @@ input[type=range]{width:100%;accent-color:var(--navy)}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Preview</button>
 </nav>
 
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="data.js"></script>
+<script src="logo-data.js"></script>
+<script src="assets/html2canvas.min.js"></script>
+<script src="assets/jspdf.umd.min.js"></script>
 <script>
 (function(){
 'use strict';
@@ -684,7 +686,7 @@ function defaults(){
     group:false,
     student:{ name:'', roll:'', reg:'', session:'', term:'', section:'', group:'' },
     members:[ {name:'',roll:''}, {name:'',roll:''}, {name:'',roll:''} ],
-    design:'classic', theme:'navy', c1:'#1c1a5e', c2:'#0a8f90', font:'serif', ts:100,
+    design:'classic', theme:'navy', c1:'#1c1a5e', c2:'#0a8f90', font:'serif', ts:115,
     wm:false, fac:true, bn:true, cr:SHOW_CREDIT_ON_COVER_DEFAULT
   };
 }
@@ -769,7 +771,7 @@ function compute(s){
 /* ------------------------------------------------------------
    Cover building blocks
 ------------------------------------------------------------ */
-var LOGO = 'assets/logo.png';
+var LOGO = window.BU_LOGO || 'assets/logo.png';
 var BLANK = '<span class="blank"></span>';
 function logoImg(){ return '<img class="logo" src="'+LOGO+'" alt="University of Barishal logo">'; }
 function val(v, cls){ return v ? esc(v) : '<span class="blank '+(cls||'')+'"></span>'; }
@@ -848,7 +850,13 @@ function facLine(d, cls){ return (d.showFac && d.facName) ? '<div class="'+cls+'
 /* ------------------------------------------------------------
    Six designs
 ------------------------------------------------------------ */
-var TPL = {};
+var TPL = {}, CUR = null;
+function mixWhite(hex, p){
+  var n = parseInt(String(hex).replace('#',''), 16);
+  if(isNaN(n)) return '#dddddd';
+  var f = function(c){ return Math.round(c*p + 255*(1-p)); };
+  return '#' + [f(n>>16), f((n>>8)&255), f(n&255)].map(function(x){ return ('0'+x.toString(16)).slice(-2); }).join('');
+}
 
 TPL.classic = function(d){
   return '<div class="cv tpl-classic"><div class="frame"><div class="frame-in col" data-fit>'
@@ -930,7 +938,7 @@ TPL.panel = function(d){
    + logoImg() + uniNames(d)
    + (d.deptName ? '<div class="p-dept">'+esc(d.deptName)+'</div>' : '') + facLine(d,'p-fac')
    + '<div class="sp" style="flex:.8"></div>'
-   + '<div class="p-rib">'+esc(d.typeLabel)+'</div>'
+   + '<div class="p-rib"><svg class="rb" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 96.5,5 100,10 0,10 3.5,5" fill="'+esc(CUR.c1)+'"/></svg><span>'+esc(d.typeLabel)+'</span></div>'
    + titleBlock(d) + courseKv(d)
    + '<div class="sp" style="flex:1"></div>'
    + '<div class="legs"><div class="fs"><div class="lg">Submitted To</div>'+stripHead(toBlock(d))+'</div><div class="fs"><div class="lg">Submitted By</div>'+stripHead(byBlock(d))+'</div></div>'
@@ -962,9 +970,10 @@ TPL.split = function(d){
 
 function pageHTML(s, d, o){
   o = o || {};
-  var style = '--c1:'+s.c1+';--c2:'+s.c2+';--ts:'+(s.ts/100);
+  var style = '--c1:'+s.c1+';--c2:'+s.c2+';--ts:'+(s.ts/100)+';--line:'+mixWhite(s.c1,.24)+';--tint:'+mixWhite(s.c1,.06);
+  CUR = s;
   var inner = (TPL[s.design] || TPL.classic)(d);
-  var h = '<div class="page" data-font="'+esc(s.font)+'" style="'+style+'">';
+  var h = '<div class="page" data-font="'+esc(s.font)+'" data-design="'+esc(s.design)+'" style="'+style+'">';
   if(d.wm) h += '<img class="wm" src="'+LOGO+'" alt="">';
   h += inner;
   if(d.credit) h += '<div class="cr">Cover made with Cover Page Maker by Anindo Paul Sourav</div>';
@@ -982,8 +991,9 @@ function renderPreview(){
   fitPage();
   layoutSheet();
 }
-function fitPage(){
-  var page = $('.page', pageScale); if(!page) return;
+function fitPage(){ fitEl($('.page', pageScale)); }
+function fitEl(page){
+  if(!page) return;
   var box = $('[data-fit]', page); if(!box) return;
   var f = 1; page.style.setProperty('--fit', 1);
   var guard = 0;
@@ -1194,7 +1204,7 @@ function sampleState(){
   var s = JSON.parse(JSON.stringify(S));
   s.type = 'assignment'; s.title = 'Impact of Climate Change on Coastal Erosion';
   s.courseTitle = 'Coastal Processes'; s.courseCode = 'ABC-2101';
-  s.dept = S.dept || 'GLM'; s.group = false; s.wm = false; s.cr = false; s.ts = 100;
+  s.dept = S.dept || 'GLM'; s.group = false; s.wm = false; s.cr = false; s.ts = 115;
   s.teachers = [ { dept:'', sel:'__manual', name:'Dr. Teacher Name', desig:'Professor', cdesig:'' } ];
   s.student = { name:'Student Full Name', roll:'23 ABC 001', reg:'', session:'2022-23', term:'3rd Year, 1st Semester', section:'', group:'' };
   s.date = todayISO();
@@ -1273,10 +1283,68 @@ $('#btnReset').addEventListener('click', function(){
 /* ------------------------------------------------------------
    Print
 ------------------------------------------------------------ */
+var busy = false, toastT;
+function toast(msg, ms){
+  var t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('on'); }, ms || 3500);
+}
+function waitImages(root){
+  return Promise.all($$('img', root).map(function(im){
+    if(im.complete && im.naturalWidth) return Promise.resolve();
+    return new Promise(function(res){ im.onload = im.onerror = res; });
+  }));
+}
+function fileName(){
+  var d = compute(S);
+  var parts = [d.typeLabel, d.courseCode || '', d.group ? (d.stu.group || 'Group') : d.stu.name, d.stu.roll];
+  var n = parts.filter(Boolean).join('_').replace(/[^A-Za-z0-9\u0980-\u09FF._-]+/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'');
+  return (n || 'Cover_Page') + '.pdf';
+}
+function buildPDF(){
+  var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+  var host;
+  return ready.then(function(){
+    host = document.createElement('div');
+    host.style.cssText = 'position:fixed;left:0;top:0;width:210mm;height:297mm;z-index:-1;pointer-events:none;background:#fff';
+    host.innerHTML = pageHTML(S, compute(S));
+    document.body.appendChild(host);
+    var page = host.firstChild;
+    fitEl(page);
+    return waitImages(host).then(function(){
+      return window.html2canvas(page, {
+        scale:3, backgroundColor:'#ffffff', useCORS:true, logging:false,
+        width:page.offsetWidth, height:page.offsetHeight,
+        windowWidth:page.offsetWidth, windowHeight:page.offsetHeight, scrollX:0, scrollY:0
+      });
+    });
+  }).then(function(canvas){
+    host.remove();
+    var J = window.jspdf.jsPDF;
+    var pdf = new J({ unit:'mm', format:'a4', orientation:'portrait', compress:true });
+    pdf.setProperties({ title: fileName().replace(/\.pdf$/,''), author: 'Cover Page Maker by Anindo Paul Sourav' });
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.96), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+    return pdf;
+  }).catch(function(e){ if(host && host.parentNode) host.remove(); throw e; });
+}
+function setBusy(on){
+  busy = on;
+  [$('#btnPrint'), $('#btnPrint2')].forEach(function(b){
+    b.disabled = on;
+    var l = b.querySelector('.lbl'), t = on ? 'Preparing PDF…' : 'Download PDF';
+    if(l) l.textContent = t; else b.textContent = t;
+  });
+}
 function doPrint(){
-  if(ui.tab !== 'preview' && window.matchMedia('(max-width:1019px)').matches){ setTab('preview'); }
-  var go = function(){ renderPreview(); setTimeout(function(){ window.print(); }, 60); };
-  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(go); } else { go(); }
+  if(busy) return;
+  if(!window.html2canvas || !window.jspdf){ toast('PDF tools did not load. Check your internet and refresh the page.', 5000); return; }
+  setBusy(true);
+  buildPDF().then(function(pdf){
+    pdf.save(fileName());
+    toast('PDF downloaded');
+  }).catch(function(e){
+    if(window.console) console.error(e);
+    toast('Could not make the PDF. Please try again.', 5000);
+  }).then(function(){ setBusy(false); });
 }
 $('#btnPrint').addEventListener('click', doPrint);
 $('#btnPrint2').addEventListener('click', doPrint);
@@ -1288,9 +1356,6 @@ $$('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ set
   document.addEventListener('focusout', function(){ setTimeout(function(){ if(!isText(document.activeElement)) document.body.classList.remove('kb'); }, 120); });
 })();
 window.addEventListener('beforeprint', function(){ fitPage(); });
-document.addEventListener('keydown', function(e){
-  if((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 'P')){ e.preventDefault(); doPrint(); }
-});
 
 /* ------------------------------------------------------------
    Sync UI from state, init
@@ -1314,7 +1379,7 @@ setTab('details');
 if(document.fonts && document.fonts.ready){
   document.fonts.ready.then(function(){ renderPreview(); layoutThumbs(); });
 }
-window.__BU = { get state(){ return S; }, set state(v){ S = v; syncAll(); renderPreview(); }, renderPreview:renderPreview, setTab:setTab, renderDesignPane:renderDesignPane, compute:compute };
+window.__BU = { get state(){ return S; }, set state(v){ S = v; syncAll(); renderPreview(); }, renderPreview:renderPreview, setTab:setTab, renderDesignPane:renderDesignPane, compute:compute, buildPDF:buildPDF };
 })();
 </script>
 </body>
