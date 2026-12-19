@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cover Page Maker for University of Barishal | Assignment, Lab Report &amp; Project Cover Pages</title>
+<meta name="description" content="Make a clean, formal A4 cover page for your University of Barishal assignment, lab report, term paper or project. Pick your department and teacher, choose a design and theme, then print or save as PDF.">
+<meta name="theme-color" content="#1c1a5e">
+<meta property="og:title" content="Cover Page Maker for University of Barishal">
+<meta property="og:description" content="Formal A4 cover pages for assignments, lab reports and project reports. Made by Anindo Paul Sourav.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   APP SHELL
+   ============================================================ */
+:root{
+  --navy:#1c1a5e; --navy-2:#2a2780; --teal:#0a8f90; --lime:#9db214;
+  --ink:#17203a; --mut:#5d6578; --line:#dbe1ec; --bg:#e9edf4; --panel:#ffffff; --soft:#f4f6fa;
+  --ui:'IBM Plex Sans','Hind Siliguri',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --top:58px; --nav:62px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:var(--ui);color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45;
+  -webkit-text-size-adjust:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img{max-width:100%}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--teal) 70%,white);outline-offset:2px}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;height:calc(var(--top) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);
+  background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));z-index:30}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-logo{height:38px;width:38px;border-radius:9px;background:#fff;padding:3px;flex:none;object-fit:contain}
+.brand-t{min-width:0;line-height:1.15}
+.brand-t b{display:block;font-size:16px;font-weight:600;letter-spacing:.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-t span{display:block;font-size:12px;color:#c6c8ee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:#fff;font-weight:500;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.btn.primary:hover{background:#087b7c}
+.btn.small{height:32px;padding:0 11px;font-size:13px;border-radius:8px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--mut)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* layout */
+.shell{position:fixed;inset:calc(var(--top) + env(safe-area-inset-top,0px)) 0 0 0;display:grid;grid-template-columns:minmax(380px,460px) 1fr}
+.panel{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.ptabs{display:flex;gap:4px;padding:10px 14px 0;border-bottom:1px solid var(--line);flex:none}
+.ptab{border:0;background:none;padding:10px 14px;font-weight:500;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px}
+.ptab[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--navy);font-weight:600}
+.pbody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 18px 40px;-webkit-overflow-scrolling:touch}
+.pane{display:none}
+.pane.on{display:block}
+
+.sec{padding:18px 0 20px;border-bottom:1px solid var(--line)}
+.sec:last-of-type{border-bottom:0}
+.sec h2{margin:0 0 3px;font-size:16px;font-weight:600;color:var(--navy)}
+.sec .hint{margin:0 0 12px;color:var(--mut);font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld{display:block;margin-bottom:11px}
+.fld>span.l{display:block;font-size:13px;font-weight:500;margin-bottom:4px;color:#2c3552}
+.fld>span.l em{font-style:normal;color:var(--mut);font-weight:400}
+input[type=text],input[type=date],select,textarea{width:100%;height:42px;border:1px solid #c9d1e0;border-radius:9px;background:#fff;padding:0 12px;font-size:15px;appearance:none;-webkit-appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235d6578' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px;text-overflow:ellipsis}
+input::placeholder{color:#9aa3b8}
+input:focus,select:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 22%,white)}
+.row-inline{display:flex;gap:8px}
+.row-inline>*{min-width:0}
+.row-inline .grow{flex:1}
+
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px}
+.chip{border:1px solid #c9d1e0;background:#fff;border-radius:9px;padding:10px 10px;text-align:left;font-weight:500;font-size:14px;line-height:1.2}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid #c9d1e0;border-radius:10px;padding:3px;background:var(--soft);margin-bottom:14px;width:100%}
+.seg button{border:0;background:none;border-radius:8px;height:36px;font-weight:500;color:var(--mut)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--navy);font-weight:600;box-shadow:0 1px 3px rgba(23,32,58,.18)}
+
+.tcard{border:1px solid var(--line);border-radius:10px;padding:12px 12px 2px;margin-bottom:12px;background:#fbfcfe}
+.tcard-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-weight:600;font-size:14px}
+.mrow{display:grid;grid-template-columns:1fr 112px 38px;gap:8px;margin-bottom:8px}
+.mrow .x{height:42px;width:38px;border:1px solid #c9d1e0;border-radius:9px;background:#fff;color:var(--mut);font-size:18px;line-height:1}
+.mrow .x:hover{background:#fff1f1;color:#b3261e;border-color:#e6b3b0}
+.mhead{display:grid;grid-template-columns:1fr 112px 38px;gap:8px;font-size:12px;color:var(--mut);margin:0 0 4px}
+
+/* design pane */
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dcard{border:2px solid transparent;background:none;padding:0;text-align:center;border-radius:6px}
+.dcard .tw{position:relative;width:100%;aspect-ratio:210/297;background:#fff;overflow:hidden;border:1px solid #cfd6e4;border-radius:3px;box-shadow:0 1px 3px rgba(23,32,58,.12)}
+.dcard .tw .tp{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.dcard span.n{display:block;font-size:12.5px;font-weight:500;padding:5px 0 3px}
+.dcard[aria-pressed="true"]{border-color:var(--teal)}
+.dcard[aria-pressed="true"] span.n{color:var(--teal);font-weight:600}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.sw{border:2px solid transparent;background:none;padding:3px;border-radius:11px;text-align:center}
+.sw i{display:block;height:38px;border-radius:8px;border:1px solid rgba(0,0,0,.1)}
+.sw span{display:block;font-size:11.5px;margin-top:4px;color:var(--mut);line-height:1.15}
+.sw[aria-pressed="true"]{border-color:var(--navy)}
+.sw[aria-pressed="true"] span{color:var(--navy);font-weight:600}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pick label{display:flex;align-items:center;gap:10px;border:1px solid #c9d1e0;border-radius:9px;padding:6px 10px;font-size:13.5px;background:#fff}
+.pick input[type=color]{width:34px;height:28px;border:0;background:none;padding:0;cursor:pointer}
+.fonts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fbtn{border:1px solid #c9d1e0;background:#fff;border-radius:9px;padding:10px 6px 8px;text-align:center}
+.fbtn b{display:block;font-size:26px;line-height:1.1;font-weight:600}
+.fbtn span{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.fbtn[aria-pressed="true"]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.fbtn[data-f="serif"] b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700}
+.fbtn[data-f="sans"] b{font-family:'IBM Plex Sans',sans-serif}
+.fbtn[data-f="mix"] b{font-family:'EB Garamond',Georgia,serif;font-weight:600}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.tog:last-child{border-bottom:0}
+.tog small{display:block;color:var(--mut);font-size:12px}
+.switch{position:relative;width:44px;height:26px;flex:none}
+.switch input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;border-radius:99px;background:#c3cbdb;transition:background .15s}
+.switch i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s}
+.switch input:checked+i{background:var(--teal)}
+.switch input:checked+i::after{transform:translateX(18px)}
+.switch input:focus-visible+i{outline:3px solid color-mix(in srgb,var(--teal) 70%,white);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--navy)}
+
+.tips{margin-top:16px;border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:2px 14px;font-size:13.5px}
+.tips summary{padding:11px 0;font-weight:600;color:var(--navy);cursor:pointer}
+.tips ol{margin:0 0 12px;padding-left:20px;color:#36405c}
+.tips li{margin:3px 0}
+.credit{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);display:flex;align-items:center;gap:10px}
+.credit img{height:30px;width:30px;object-fit:contain;flex:none}
+.credit b{color:var(--navy);font-weight:600}
+
+/* stage / preview */
+.stage{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;background:
+  linear-gradient(#e3e8f1,#e3e8f1)}
+.stoolbar{flex:none;height:46px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#f6f8fc;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.stoolbar .sp{flex:1}
+.sbtn{height:30px;min-width:30px;padding:0 9px;border:1px solid #c9d1e0;background:#fff;border-radius:7px;font-weight:600;color:var(--ink)}
+.zv{min-width:46px;text-align:center;font-variant-numeric:tabular-nums}
+.sscroll{flex:1;overflow:auto;padding:22px;display:flex;-webkit-overflow-scrolling:touch}
+.sheet{margin:auto;position:relative;flex:none;box-shadow:0 2px 4px rgba(23,32,58,.18),0 14px 40px rgba(23,32,58,.22);background:#fff}
+.page-scale{position:absolute;left:0;top:0;transform-origin:0 0}
+
+/* mobile nav */
+.mnav{display:none}
+
+@media (max-width:1019px){
+  .shell{grid-template-columns:1fr;inset:calc(var(--top) + env(safe-area-inset-top,0px)) 0 calc(var(--nav) + env(safe-area-inset-bottom,0px)) 0}
+  .ptabs{display:none}
+  .panel{border-right:0}
+  .pbody{padding:2px 16px 28px}
+  body[data-tab="preview"] .panel{display:none}
+  body:not([data-tab="preview"]) .stage{display:none}
+  .mnav{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:#fff;border-top:1px solid var(--line);z-index:30}
+  .mnav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:500;color:var(--mut)}
+  .mnav button svg{width:22px;height:22px}
+  .mnav button[aria-selected="true"]{color:var(--navy);font-weight:600}
+  .sscroll{padding:14px}
+  .brand-t span{display:none}
+}
+@media (max-width:420px){
+  .grid2{grid-template-columns:1fr}
+  .mrow{grid-template-columns:1fr 96px 38px}
+  .mhead{grid-template-columns:1fr 96px 38px}
+  .dgrid{gap:8px}
+  .btn.primary .lbl{display:none}
+  .btn.primary{padding:0 12px}
+}
+
+/* ============================================================
+   COVER PAGE  (everything inside .page is sized in em so the
+   auto-fit can shrink the whole design if a title is very long)
+   ============================================================ */
+.page{
+  --c1:#1c1a5e;--c2:#0a8f90;--ts:1;--fit:1;
+  --ink:#151a26;--mut:#596073;
+  --line:color-mix(in srgb,var(--c1) 24%,white);
+  --tint:color-mix(in srgb,var(--c1) 6%,white);
+  position:relative;width:210mm;height:297mm;background:#fff;overflow:hidden;color:var(--ink);
+  font-family:var(--fb);font-size:calc(10.5pt * var(--ts) * var(--fit));line-height:1.35;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left;
+}
+.page[data-font="serif"]{--fh:'Cormorant Garamond','Noto Serif Bengali',Georgia,'Times New Roman',serif;--fb:'Source Serif 4','Noto Serif Bengali',Georgia,'Times New Roman',serif;--hw:700}
+.page[data-font="sans"]{--fh:'IBM Plex Sans','Hind Siliguri',system-ui,'Segoe UI',Arial,sans-serif;--fb:'IBM Plex Sans','Hind Siliguri',system-ui,'Segoe UI',Arial,sans-serif;--hw:600}
+.page[data-font="mix"]{--fh:'EB Garamond','Noto Serif Bengali',Georgia,'Times New Roman',serif;--fb:'Source Sans 3','Hind Siliguri',system-ui,'Segoe UI',Arial,sans-serif;--hw:600}
+.page *{box-sizing:border-box;margin:0;padding:0}
+.page .cv{position:absolute;inset:0;z-index:1}
+.page .sp{flex:1 1 0;min-height:0}
+.page .col{display:flex;flex-direction:column}
+.page .col>*{flex:none}
+.page .col>.sp{flex:1 1 0}
+.page .logo{display:block;height:7.6em;width:auto}
+.page .wm{position:absolute;left:50%;top:52%;width:128mm;height:auto;transform:translate(-50%,-50%);opacity:.065;z-index:0;pointer-events:none}
+.page .cr{position:absolute;left:0;right:0;bottom:3.2mm;text-align:center;font-size:.62em;color:var(--mut);z-index:3;font-family:var(--fb)}
+.page .blank{display:inline-block;width:11em;max-width:100%;height:1.15em;border-bottom:.07em dotted #8a92a6;vertical-align:bottom}
+.page .blank.wide{width:24em}
+.page .blank.mid{width:15em}
+.page .t-title .blank{height:1.1em}
+.page .ow{overflow-wrap:anywhere;word-break:break-word}
+
+.page .h-uni{font-family:var(--fh);font-weight:var(--hw);color:var(--c1);line-height:1.1}
+.page .h-bn{font-family:'Noto Serif Bengali','Hind Siliguri',serif;color:var(--c1);font-weight:600}
+.page .h-sub{color:var(--mut);font-size:.84em}
+
+.page .kvs{display:grid;grid-template-columns:max-content 1fr;column-gap:.9em;row-gap:.3em;align-items:baseline}
+.page .kvs .k{color:var(--mut)}
+.page .kvs .k::after{content:":"}
+.page .kvs .v{font-weight:600;overflow-wrap:anywhere}
+.page .p-n{font-weight:700;font-size:1.12em;line-height:1.25;overflow-wrap:anywhere}
+.page .p-r{font-weight:500}
+.page .p-d,.page .p-u{color:var(--mut);font-size:.92em;line-height:1.3}
+.page .tb{margin:0}
+.page .mem{width:100%;border-collapse:collapse;font-size:.95em}
+.page .mem th{font-weight:600;color:var(--mut);text-align:left;padding:.18em .3em .3em 0;border-bottom:.07em solid var(--line);font-size:.88em}
+.page .mem td{padding:.32em .3em .32em 0;border-bottom:.05em solid var(--line);font-weight:600;overflow-wrap:anywhere}
+.page .mem td+td,.page .mem th+th{padding-left:.6em;white-space:nowrap;width:7.5em}
+.page .mem .blank{width:100%}
+.page .t-on{font-style:italic;color:var(--mut)}
+.page .t-title{font-family:var(--fh);font-weight:var(--hw);color:var(--ink);line-height:1.2;overflow-wrap:anywhere}
+.page .t-pre{font-weight:600;color:var(--c1)}
+.page .blk-h{font-family:var(--fh);font-weight:var(--hw);color:var(--c1);font-size:1.18em;margin-bottom:.45em}
+
+/* ---------- 1. CLASSIC (double frame, centred) ---------- */
+.tpl-classic .frame{position:absolute;inset:9mm;border:.16em solid var(--c1);padding:.34em}
+.tpl-classic .frame-in{height:100%;border:.05em solid var(--c1);padding:0 2.2em;align-items:center;text-align:center}
+.tpl-classic .logo{height:8.4em}
+.tpl-classic .h-uni{font-size:2.5em;margin-top:.35em}
+.tpl-classic .h-bn{font-size:1.3em;margin-top:.1em}
+.tpl-classic .h-sub{margin-top:.2em}
+.tpl-classic .orn{display:flex;align-items:center;justify-content:center;gap:.7em;margin:.9em 0 .7em}
+.tpl-classic .orn i{display:block;width:5.5em;height:.07em;background:var(--c2)}
+.tpl-classic .orn b{display:block;width:.55em;height:.55em;background:var(--c2);transform:rotate(45deg)}
+.tpl-classic .c-fac{color:var(--mut);font-style:italic}
+.tpl-classic .c-dept{font-family:var(--fh);font-weight:var(--hw);font-size:1.55em;color:var(--c1);margin-top:.1em}
+.tpl-classic .c-type{font-family:var(--fh);font-weight:var(--hw);font-size:2.15em;letter-spacing:.2em;text-transform:uppercase;color:var(--c1);border-top:.07em solid var(--c1);border-bottom:.07em solid var(--c1);padding:.28em 1.1em .28em 1.3em}
+.tpl-classic .t-on{margin-top:.8em}
+.tpl-classic .t-pre{margin-top:.8em;font-size:1.05em}
+.tpl-classic .t-title{font-size:2em;margin-top:.25em;max-width:100%}
+.tpl-classic .kvs{margin-top:1.2em;justify-content:center;text-align:left}
+.tpl-classic .two{display:grid;grid-template-columns:1fr .06em 1fr;gap:1.6em;width:100%;text-align:left}
+.tpl-classic .two .dv{background:var(--c2);opacity:.7}
+.tpl-classic .c-date{margin-top:.1em;font-weight:600;color:var(--c1)}
+.tpl-classic .c-date span{color:var(--mut);font-weight:400}
+
+/* ---------- 2. BAND (full-width header band) ---------- */
+.tpl-band .b-top{background:var(--c1);color:#fff;padding:2.1em 2.6em 1.9em;display:flex;align-items:center;gap:1.5em}
+.tpl-band .b-logo{background:#fff;border-radius:.9em;padding:.55em;flex:none}
+.tpl-band .b-logo .logo{height:6.6em}
+.tpl-band .h-uni{color:#fff;font-size:2.5em}
+.tpl-band .h-bn{color:#fff;opacity:.92;font-size:1.25em;margin-top:.12em}
+.tpl-band .h-sub{color:#d7d9f5;margin-top:.2em}
+.tpl-band .b-acc{height:.55em;background:var(--c2);flex:none}
+.tpl-band .b-body{padding:0 2.6em;flex:1;display:flex;flex-direction:column;min-height:0}
+.tpl-band .b-body>*{flex:none}
+.tpl-band .b-body>.sp{flex:1 1 0}
+.tpl-band .b-dept{font-family:var(--fh);font-weight:var(--hw);font-size:1.6em;color:var(--c1)}
+.tpl-band .b-fac{color:var(--mut)}
+.tpl-band .b-type{font-family:var(--fh);font-weight:var(--hw);font-size:3.4em;line-height:1;color:var(--c1);letter-spacing:.005em}
+.tpl-band .b-bar{width:4.2em;height:.28em;background:var(--c2);margin:.5em 0 .9em}
+.tpl-band .t-on{font-size:1.05em}
+.tpl-band .t-pre{margin-top:.5em;font-size:1.1em}
+.tpl-band .t-title{font-size:2em;margin-top:.15em}
+.tpl-band .kvs{margin-top:1.1em}
+.tpl-band .cards{display:grid;grid-template-columns:1fr 1fr;gap:1.4em}
+.tpl-band .card{border-left:.32em solid var(--c2);background:var(--tint);padding:1em 1.2em 1.05em}
+.tpl-band .b-foot{margin:0 2.6em;padding:.9em 0 1.9em;border-top:.07em solid var(--line);display:flex;justify-content:space-between;gap:1em;flex:none}
+.tpl-band .b-foot b{color:var(--c1)}
+.tpl-band .b-foot span{color:var(--mut)}
+
+/* ---------- 3. SIDE (vertical colour band, left aligned) ---------- */
+.tpl-side .s-band{position:absolute;left:0;top:0;bottom:0;width:30mm;background:var(--c1);border-right:2.2mm solid var(--c2);display:flex;flex-direction:column;align-items:center;padding:12mm 0 12mm}
+.tpl-side .s-tile{background:#fff;border-radius:.8em;padding:.5em;width:23mm;display:flex;justify-content:center;flex:none}
+.tpl-side .s-tile .logo{height:6.4em}
+.tpl-side .s-vert{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.tpl-side .s-vert span{writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;font-family:var(--fh);font-weight:var(--hw);font-size:2.1em;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.tpl-side .s-main{position:absolute;left:32.2mm;right:0;top:0;bottom:0;padding:15mm 15mm 13mm 14mm;display:flex;flex-direction:column}
+.tpl-side .s-main>*{flex:none}
+.tpl-side .s-main>.sp{flex:1 1 0}
+.tpl-side .h-uni{font-size:2.5em}
+.tpl-side .h-bn{font-size:1.25em;margin-top:.1em}
+.tpl-side .h-sub{margin-top:.15em}
+.tpl-side .s-rule{height:.07em;background:var(--line);margin:1em 0 .8em;position:relative}
+.tpl-side .s-rule::before{content:"";position:absolute;left:0;top:-.1em;width:4em;height:.27em;background:var(--c2)}
+.tpl-side .s-dept{font-family:var(--fh);font-weight:var(--hw);font-size:1.5em;color:var(--c1)}
+.tpl-side .s-fac{color:var(--mut)}
+.tpl-side .t-on{margin-top:.9em}
+.tpl-side .t-pre{margin-top:.6em;font-size:1.05em}
+.tpl-side .t-title{font-size:2.45em;margin-top:.1em}
+.tpl-side .kvs{margin-top:1.2em}
+.tpl-side .rows{border-top:.07em solid var(--c1)}
+.tpl-side .rw{display:grid;grid-template-columns:7.8em 1fr;gap:1em;padding:.95em 0;border-bottom:.07em solid var(--line)}
+.tpl-side .rw .blk-h{margin:0}
+.tpl-side .s-date{margin-top:1em;font-weight:600;color:var(--c1)}
+.tpl-side .s-date span{color:var(--mut);font-weight:400}
+
+/* ---------- 4. MINIMAL (airy, left aligned) ---------- */
+.tpl-min .m{position:absolute;inset:0;padding:17mm 20mm 15mm}
+.tpl-min .m-head{display:flex;align-items:center;gap:1.1em;padding-bottom:1em;border-bottom:.07em solid var(--c1)}
+.tpl-min .m-head .logo{height:5.4em}
+.tpl-min .h-uni{font-size:1.9em}
+.tpl-min .h-bn{font-size:1em;margin-top:.1em}
+.tpl-min .m-dept{margin-top:1em;color:var(--mut)}
+.tpl-min .m-dept b{color:var(--c1);font-weight:600}
+.tpl-min .m-type{font-family:var(--fh);font-weight:var(--hw);font-size:4.5em;line-height:.98;color:var(--c1);letter-spacing:-.005em;overflow-wrap:anywhere}
+.tpl-min .m-tt{border-left:.3em solid var(--c2);padding-left:1em;margin-top:1.5em}
+.tpl-min .t-on{font-size:1.05em}
+.tpl-min .t-pre{margin-top:.4em;font-size:1.05em}
+.tpl-min .t-title{font-size:2em;margin-top:.15em}
+.tpl-min .kvs{margin-top:1.4em}
+.tpl-min .m-two{display:grid;grid-template-columns:1fr 1fr;gap:2.4em;border-top:.07em solid var(--line);padding-top:1.2em}
+.tpl-min .m-date{margin-top:1.3em;padding-top:.8em;border-top:.07em solid var(--line);display:flex;justify-content:space-between;color:var(--mut)}
+.tpl-min .m-date b{color:var(--c1);font-weight:600}
+
+/* ---------- 5. PANEL (thick border, ribbon, legends) ---------- */
+.tpl-panel .p-edge{position:absolute;inset:0;border:5mm solid var(--c1)}
+.tpl-panel .p-line{position:absolute;inset:8.4mm;border:.1em solid var(--c2)}
+.tpl-panel .p-line i{position:absolute;width:3.2mm;height:3.2mm;background:var(--c2)}
+.tpl-panel .p-line i:nth-child(1){left:-1.7mm;top:-1.7mm}
+.tpl-panel .p-line i:nth-child(2){right:-1.7mm;top:-1.7mm}
+.tpl-panel .p-line i:nth-child(3){left:-1.7mm;bottom:-1.7mm}
+.tpl-panel .p-line i:nth-child(4){right:-1.7mm;bottom:-1.7mm}
+.tpl-panel .p-in{position:absolute;inset:8.4mm;padding:0 2.2em;align-items:center;text-align:center;display:flex;flex-direction:column}
+.tpl-panel .p-in>*{flex:none}
+.tpl-panel .p-in>.sp{flex:1 1 0}
+.tpl-panel .logo{height:8em}
+.tpl-panel .h-uni{font-size:2.45em;margin-top:.35em}
+.tpl-panel .h-bn{font-size:1.25em;margin-top:.1em}
+.tpl-panel .h-sub{margin-top:.15em}
+.tpl-panel .p-dept{font-family:var(--fh);font-weight:var(--hw);font-size:1.45em;color:var(--c1);margin-top:.7em}
+.tpl-panel .p-fac{color:var(--mut)}
+.tpl-panel .p-rib{background:var(--c1);color:#fff;font-family:var(--fh);font-weight:var(--hw);font-size:2.1em;letter-spacing:.14em;text-transform:uppercase;padding:.3em 2.3em;clip-path:polygon(0 0,100% 0,96.5% 50%,100% 100%,0 100%,3.5% 50%)}
+.tpl-panel .t-on{margin-top:.7em}
+.tpl-panel .t-pre{margin-top:.7em}
+.tpl-panel .t-title{font-size:1.95em;margin-top:.2em}
+.tpl-panel .kvs{margin-top:1.1em;justify-content:center;text-align:left}
+.tpl-panel .legs{display:grid;grid-template-columns:1fr 1fr;gap:1.4em;width:100%;text-align:left}
+.tpl-panel .fs{position:relative;border:.09em solid var(--c1);padding:1.3em 1.1em 1em;background:#fff}
+.tpl-panel .fs .lg{position:absolute;top:-.8em;left:.9em;background:#fff;color:var(--c1);padding:0 .5em;font-family:var(--fh);font-weight:var(--hw);font-size:1.18em}
+.tpl-panel .p-date{font-weight:600;color:var(--c1)}
+.tpl-panel .p-date span{color:var(--mut);font-weight:400}
+
+/* ---------- 6. SPLIT (colour block with curved edge) ---------- */
+.tpl-split .x-top{background:var(--c1);color:#fff;min-height:122mm;clip-path:ellipse(118% 100% at 50% 0);padding:13mm 17mm 0;display:flex;flex-direction:column;flex:none}
+.tpl-split .x-top>*{flex:none}
+.tpl-split .x-top>.sp{flex:1 1 0}
+.tpl-split .x-h{display:flex;align-items:center;gap:1.3em;margin-bottom:1.6em}
+.tpl-split .x-tile{background:#fff;border-radius:.8em;padding:.5em;flex:none}
+.tpl-split .x-tile .logo{height:5.9em}
+.tpl-split .h-uni{color:#fff;font-size:2.25em}
+.tpl-split .h-bn{color:#fff;opacity:.92;font-size:1.1em;margin-top:.1em}
+.tpl-split .h-sub{color:#d7d9f5}
+.tpl-split .x-type{font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:1.05em;color:#fff;opacity:.88;display:flex;align-items:center;gap:.8em}
+.tpl-split .x-type::before{content:"";width:3em;height:.2em;background:var(--c2);filter:brightness(1.25) saturate(1.1)}
+.tpl-split .t-on{color:#e0e2f8;margin-top:.7em}
+.tpl-split .t-pre{color:#e0e2f8;margin-top:.6em;font-size:1.08em}
+.tpl-split .t-title{color:#fff;font-size:2.65em;margin-top:.12em}
+.tpl-split .x-dept{margin-top:.9em;color:#e3e5fa;font-size:1.04em;padding-bottom:13mm}
+.tpl-split .x-bot{flex:1;padding:6mm 17mm 11mm;display:flex;flex-direction:column;min-height:0}
+.tpl-split .x-bot>*{flex:none}
+.tpl-split .x-bot>.sp{flex:1 1 0}
+.tpl-split .x-course{display:flex;gap:2.4em;flex-wrap:wrap}
+.tpl-split .x-two{display:grid;grid-template-columns:1fr 1fr;gap:2.2em}
+.tpl-split .x-two .tb{border-top:.28em solid var(--c2);padding-top:.8em}
+.tpl-split .x-date{margin-top:1.1em;padding-top:.8em;border-top:.07em solid var(--line);display:flex;justify-content:space-between;color:var(--mut)}
+.tpl-split .x-date b{color:var(--c1);font-weight:600}
+
+/* ============================================================
+   PRINT — only the A4 cover is printed
+   ============================================================ */
+@page{size:A4;margin:0}
+@media print{
+  html,body{height:auto!important;background:#fff!important;overflow:visible!important}
+  .top,.panel,.mnav,.stoolbar{display:none!important}
+  .shell{position:static!important;display:block!important}
+  .stage{display:block!important;position:static!important;background:#fff!important}
+  .sscroll{display:block!important;padding:0!important;overflow:visible!important}
+  .sheet{width:210mm!important;height:297mm!important;margin:0!important;box-shadow:none!important;overflow:hidden;page-break-after:avoid;break-after:avoid}
+  .page-scale{transform:none!important;position:static!important}
+  .page{width:210mm!important;height:297mm!important}
+}
+</style>
+</head>
+
+<body data-tab="details">
+
+<header class="top">
+  <div class="brand">
+    <img class="brand-logo" src="assets/logo.png" alt="University of Barishal logo">
+    <div class="brand-t">
+      <b>Cover Page Maker</b>
+      <span>University of Barishal &middot; made by Anindo</span>
+    </div>
+  </div>
+  <div class="top-sp"></div>
+  <button class="btn primary" id="btnPrint" type="button" aria-label="Print or save as PDF">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7" rx="1"/><path d="M6 17H4a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/></svg>
+    <span class="lbl">Print / Save PDF</span>
+  </button>
+</header>
+
+<main class="shell">
+  <!-- ======================= CONTROL PANEL ======================= -->
+  <section class="panel" aria-label="Cover page settings">
+    <div class="ptabs" role="tablist">
+      <button class="ptab" role="tab" data-tab="details" aria-selected="true">Details</button>
+      <button class="ptab" role="tab" data-tab="design" aria-selected="false">Design</button>
+    </div>
+
+    <div class="pbody" id="pbody">
+      <!-- ---------------- DETAILS ---------------- -->
+      <div class="pane on" id="pane-details">
+
+        <div class="sec">
+          <h2>What are you submitting?</h2>
+          <p class="hint">Pick the type of paper. The labels below change to match.</p>
+          <div class="chips" id="typeChips"></div>
+          <div id="customTypeWrap" style="display:none;margin-top:10px">
+            <label class="fld"><span class="l">Name of the document</span>
+              <input type="text" id="customType" placeholder="e.g. Tutorial, Class Test, Practical Notebook" autocomplete="off"></label>
+          </div>
+          <div style="margin-top:14px">
+            <label class="fld"><span class="l" id="titleLabel">Assignment topic</span>
+              <input type="text" data-bind="title" id="titleInput" placeholder="" autocomplete="off"></label>
+            <div class="grid2" id="labExtra" style="display:none">
+              <label class="fld"><span class="l">Experiment no. <em>(optional)</em></span>
+                <input type="text" data-bind="expNo" placeholder="e.g. 03" autocomplete="off"></label>
+              <label class="fld"><span class="l">Date of experiment <em>(optional)</em></span>
+                <input type="date" data-bind="expDate"></label>
+            </div>
+            <label class="fld"><span class="l">Date of submission</span>
+              <span class="row-inline">
+                <input class="grow" type="date" data-bind="date" style="flex:1">
+                <button class="btn small" type="button" id="btnToday" style="height:42px">Today</button>
+              </span></label>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h2>Course</h2>
+          <div class="grid2">
+            <label class="fld"><span class="l">Course title</span>
+              <input type="text" data-bind="courseTitle" placeholder="e.g. Structural Geology" autocomplete="off"></label>
+            <label class="fld"><span class="l">Course code</span>
+              <input type="text" data-bind="courseCode" placeholder="e.g. GLM-2105" autocomplete="off"></label>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h2>Your department</h2>
+          <p class="hint">Teachers of this department appear in the list below.</p>
+          <label class="fld"><span class="l">Department</span>
+            <select id="deptSel" data-bind="dept"></select></label>
+        </div>
+
+        <div class="sec">
+          <h2>Submitted to</h2>
+          <p class="hint">Choose the teacher and the designation is filled in. You can change it.</p>
+          <div id="teachers"></div>
+          <button class="btn small" type="button" id="btnAddTeacher">+ Add another teacher</button>
+        </div>
+
+        <div class="sec">
+          <h2>Submitted by</h2>
+          <div class="seg" role="group" aria-label="Individual or group">
+            <button type="button" data-mode="solo" aria-pressed="true">Individual</button>
+            <button type="button" data-mode="group" aria-pressed="false">Group</button>
+          </div>
+
+          <div id="soloBox">
+            <label class="fld"><span class="l">Full name</span>
+              <input type="text" data-bind="student.name" placeholder="Your full name" autocomplete="name"></label>
+            <div class="grid2">
+              <label class="fld"><span class="l">Roll no.</span>
+                <input type="text" data-bind="student.roll" placeholder="e.g. 23 GLM 014" autocomplete="off"></label>
+              <label class="fld"><span class="l">Registration no. <em>(optional)</em></span>
+                <input type="text" data-bind="student.reg" autocomplete="off"></label>
+            </div>
+          </div>
+
+          <div id="groupBox" style="display:none">
+            <label class="fld"><span class="l">Group name or no. <em>(optional)</em></span>
+              <input type="text" data-bind="student.group" placeholder="e.g. Group 4" autocomplete="off"></label>
+            <div class="mhead"><span>Member name</span><span>Roll no.</span><span></span></div>
+            <div id="members"></div>
+            <button class="btn small" type="button" id="btnAddMember" style="margin-bottom:12px">+ Add member</button>
+          </div>
+
+          <div class="grid2">
+            <label class="fld"><span class="l">Session <em>(optional)</em></span>
+              <input type="text" data-bind="student.session" placeholder="e.g. 2022-23" autocomplete="off"></label>
+            <label class="fld"><span class="l">Year &amp; semester <em>(optional)</em></span>
+              <input type="text" list="termList" data-bind="student.term" placeholder="e.g. 3rd Year, 1st Semester" autocomplete="off"></label>
+          </div>
+          <label class="fld"><span class="l">Section <em>(optional)</em></span>
+            <input type="text" data-bind="student.section" placeholder="e.g. A" autocomplete="off"></label>
+          <datalist id="termList">
+            <option value="1st Year, 1st Semester"><option value="1st Year, 2nd Semester">
+            <option value="2nd Year, 1st Semester"><option value="2nd Year, 2nd Semester">
+            <option value="3rd Year, 1st Semester"><option value="3rd Year, 2nd Semester">
+            <option value="4th Year, 1st Semester"><option value="4th Year, 2nd Semester">
+            <option value="Masters, 1st Semester"><option value="Masters, 2nd Semester">
+          </datalist>
+        </div>
+
+        <details class="tips">
+          <summary>How to save the PDF</summary>
+          <ol>
+            <li>Tap <b>Print / Save PDF</b> at the top.</li>
+            <li>Choose <b>Save as PDF</b> as the printer.</li>
+            <li>Paper size <b>A4</b>, margins <b>None</b>, scale <b>100%</b>.</li>
+            <li>Turn on <b>Background graphics</b> if your browser shows that option.</li>
+          </ol>
+        </details>
+
+        <div class="credit">
+          <img src="assets/logo.png" alt="">
+          <div>Designed &amp; developed by <b>Anindo Paul Sourav</b><br>for the students of University of Barishal.</div>
+        </div>
+      </div>
+
+      <!-- ---------------- DESIGN ---------------- -->
+      <div class="pane" id="pane-design">
+        <div class="sec">
+          <h2>Layout</h2>
+          <p class="hint">Six cover layouts. Each preview uses your current colours.</p>
+          <div class="dgrid" id="designGrid"></div>
+        </div>
+
+        <div class="sec">
+          <h2>Colour theme</h2>
+          <div class="swatches" id="themeGrid"></div>
+          <div class="pick">
+            <label><input type="color" id="c1In" value="#1c1a5e"> Main colour</label>
+            <label><input type="color" id="c2In" value="#0a8f90"> Accent colour</label>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h2>Typeface</h2>
+          <div class="fonts" id="fontGrid">
+            <button class="fbtn" type="button" data-f="serif" aria-pressed="true"><b>Aa</b><span>Classic serif</span></button>
+            <button class="fbtn" type="button" data-f="sans" aria-pressed="false"><b>Aa</b><span>Clean sans</span></button>
+            <button class="fbtn" type="button" data-f="mix" aria-pressed="false"><b>Aa</b><span>Editorial mix</span></button>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h2>Finishing</h2>
+          <label class="fld" style="margin-bottom:6px"><span class="l">Text size <em id="tsVal">100%</em></span>
+            <input type="range" id="tsRange" min="85" max="115" step="1" value="100"></label>
+          <div class="tog"><div>Logo watermark<small>Faint logo behind the content</small></div>
+            <label class="switch"><input type="checkbox" id="optWm"><i></i></label></div>
+          <div class="tog"><div>Faculty name<small>Shown under the university name</small></div>
+            <label class="switch"><input type="checkbox" id="optFac" checked><i></i></label></div>
+          <div class="tog"><div>Bangla university name<small>বরিশাল বিশ্ববিদ্যালয়</small></div>
+            <label class="switch"><input type="checkbox" id="optBn" checked><i></i></label></div>
+          <div class="tog"><div>Credit line on the cover<small>Small “made by Anindo” text at the bottom</small></div>
+            <label class="switch"><input type="checkbox" id="optCr"><i></i></label></div>
+        </div>
+
+        <div style="padding-top:16px">
+          <button class="btn" type="button" id="btnReset">Clear everything and start again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= PREVIEW ======================= -->
+  <section class="stage" id="stage" aria-label="A4 preview">
+    <div class="stoolbar">
+      <span>A4 &middot; 210 &times; 297 mm</span>
+      <span class="sp"></span>
+      <button class="sbtn" type="button" id="zOut" aria-label="Zoom out">&minus;</button>
+      <span class="zv" id="zVal">Fit</span>
+      <button class="sbtn" type="button" id="zIn" aria-label="Zoom in">+</button>
+      <button class="sbtn" type="button" id="zFit">Fit</button>
+    </div>
+    <div class="sscroll" id="sscroll">
+      <div class="sheet" id="sheet">
+        <div class="page-scale" id="pageScale"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="mnav" aria-label="Sections">
+  <button type="button" data-tab="details" aria-selected="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Details</button>
+  <button type="button" data-tab="design" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/><path d="M12 21c-1.5 0-1.5-2 0-3 1.5-1 .5-3-1.5-3"/></svg>Design</button>
+  <button type="button" data-tab="preview" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Preview</button>
+</nav>
+
+<script src="data.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ------------------------------------------------------------
+   Constants
+------------------------------------------------------------ */
+var FACS = window.BU_FACULTIES, DEPTS = window.BU_DEPARTMENTS, TEACH = window.BU_TEACHERS, DESIGS = window.BU_DESIGNATIONS;
+var PW = 793.7, PH = 1122.5;          /* A4 in CSS px at 96 dpi */
+var STORE = 'bu-cover-maker:v1';
+var SHOW_CREDIT_ON_COVER_DEFAULT = false;   /* set to true to print "made by Anindo" on every cover by default */
+
+var TYPES = {
+  assignment:  { label:'Assignment',     topic:'Assignment topic', ph:'e.g. Impact of sea-level rise on the Bengal delta', on:true },
+  lab:         { label:'Lab Report',     topic:'Experiment name',  ph:'e.g. Determination of grain size by sieve analysis', on:false, lab:true },
+  term:        { label:'Term Paper',     topic:'Paper title',      ph:'', on:true },
+  project:     { label:'Project Report', topic:'Project title',    ph:'', on:true },
+  casestudy:   { label:'Case Study',     topic:'Case title',       ph:'', on:true },
+  field:       { label:'Field Report',   topic:'Field work title', ph:'e.g. Geological field study at Kuakata', on:true },
+  presentation:{ label:'Presentation',   topic:'Presentation topic',ph:'', on:true },
+  report:      { label:'Report',         topic:'Report title',     ph:'', on:true },
+  other:       { label:'Other',          topic:'Title',            ph:'', on:true, custom:true }
+};
+
+var THEMES = [
+  { id:'navy',   name:'Barishal navy', c1:'#1c1a5e', c2:'#0a8f90' },
+  { id:'teal',   name:'Teal & lime',   c1:'#037a7c', c2:'#8ea414' },
+  { id:'maroon', name:'Maroon',        c1:'#7a1d2c', c2:'#b98a36' },
+  { id:'forest', name:'Forest',        c1:'#1d4a38', c2:'#a98b4f' },
+  { id:'royal',  name:'Royal blue',    c1:'#1f4c9a', c2:'#d48a05' },
+  { id:'ocean',  name:'Ocean',         c1:'#0b4f6c', c2:'#d9532b' },
+  { id:'char',   name:'Charcoal',      c1:'#242933', c2:'#8791a3' },
+  { id:'mono',   name:'Black & white', c1:'#111111', c2:'#555555' }
+];
+var DESIGNS = [
+  { id:'classic', name:'Classic frame' },
+  { id:'band',    name:'Header band' },
+  { id:'side',    name:'Side band' },
+  { id:'minimal', name:'Minimal' },
+  { id:'panel',   name:'Ribbon panel' },
+  { id:'split',   name:'Split colour' }
+];
+
+/* ------------------------------------------------------------
+   State
+------------------------------------------------------------ */
+function todayISO(){
+  var d = new Date(), m = String(d.getMonth()+1).padStart(2,'0'), dd = String(d.getDate()).padStart(2,'0');
+  return d.getFullYear()+'-'+m+'-'+dd;
+}
+function newTeacher(){ return { dept:'', sel:'', name:'', desig:'', cdesig:'' }; }
+function defaults(){
+  return {
+    type:'assignment', customType:'', title:'', expNo:'', expDate:'', date:todayISO(),
+    courseTitle:'', courseCode:'', dept:'',
+    teachers:[ newTeacher() ],
+    group:false,
+    student:{ name:'', roll:'', reg:'', session:'', term:'', section:'', group:'' },
+    members:[ {name:'',roll:''}, {name:'',roll:''}, {name:'',roll:''} ],
+    design:'classic', theme:'navy', c1:'#1c1a5e', c2:'#0a8f90', font:'serif', ts:100,
+    wm:false, fac:true, bn:true, cr:SHOW_CREDIT_ON_COVER_DEFAULT
+  };
+}
+var S = defaults();
+var ui = { tab:'details', zoom:1 };
+
+function load(){
+  try{
+    var raw = localStorage.getItem(STORE);
+    if(!raw) return;
+    var o = JSON.parse(raw), d = defaults();
+    for(var k in d){ if(o[k] !== undefined) d[k] = o[k]; }
+    d.student = Object.assign(defaults().student, o.student||{});
+    if(!Array.isArray(d.teachers) || !d.teachers.length) d.teachers = [newTeacher()];
+    if(!Array.isArray(d.members) || !d.members.length) d.members = defaults().members;
+    if(!TYPES[d.type]) d.type = 'assignment';
+    if(!DESIGNS.some(function(x){return x.id===d.design;})) d.design = 'classic';
+    d.date = d.date || todayISO();
+    S = d;
+  }catch(e){}
+}
+var saveT;
+function save(){
+  clearTimeout(saveT);
+  saveT = setTimeout(function(){ try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }, 250);
+}
+
+/* ------------------------------------------------------------
+   Helpers
+------------------------------------------------------------ */
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function trim(s){ return String(s==null?'':s).trim(); }
+function deptByCode(c){ for(var i=0;i<DEPTS.length;i++){ if(DEPTS[i].code===c) return DEPTS[i]; } return null; }
+function facById(id){ for(var i=0;i<FACS.length;i++){ if(FACS[i].id===id) return FACS[i]; } return null; }
+function fmtDate(iso){
+  if(!iso) return '';
+  var p = iso.split('-'); if(p.length!==3) return iso;
+  var d = new Date(+p[0], +p[1]-1, +p[2]);
+  if(isNaN(d)) return iso;
+  return d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+}
+function getPath(o,p){ return p.split('.').reduce(function(a,k){return a==null?a:a[k];},o); }
+function setPath(o,p,v){ var k=p.split('.'), l=k.pop(); var t=k.reduce(function(a,x){return a[x];},o); t[l]=v; }
+function teacherList(code){
+  var list = (TEACH[code]||[]).slice();
+  var act = list.filter(function(t){return !t[2];}), lv = list.filter(function(t){return t[2];});
+  return act.concat(lv);
+}
+
+/* ------------------------------------------------------------
+   Resolve state -> plain data for the cover
+------------------------------------------------------------ */
+function compute(s){
+  var T = TYPES[s.type] || TYPES.assignment;
+  var dept = deptByCode(s.dept), fac = dept ? facById(dept.faculty) : null;
+  var typeLabel = T.custom ? (trim(s.customType) || 'Document') : T.label;
+
+  var teachers = s.teachers.map(function(t){
+    var nm = t.sel === '__manual' ? trim(t.name) : trim(t.sel);
+    var dg = t.desig === '__custom' ? trim(t.cdesig) : trim(t.desig);
+    var dd = deptByCode(t.dept || s.dept);
+    return { name:nm, desig:dg, dept: dd ? dd.name : '' };
+  }).filter(function(t,i){ return i===0 || t.name || t.desig; });
+
+  var st = s.student;
+  var members = s.members.map(function(m){ return {name:trim(m.name), roll:trim(m.roll)}; })
+                         .filter(function(m){ return m.name || m.roll; });
+  return {
+    type:s.type, typeLabel:typeLabel, topicOn:!!T.on, isLab:!!T.lab,
+    title:trim(s.title), expNo:trim(s.expNo), expDate:fmtDate(s.expDate), date:fmtDate(s.date),
+    courseTitle:trim(s.courseTitle), courseCode:trim(s.courseCode),
+    deptName: dept ? dept.name : '', facName: fac ? fac.name : '',
+    teachers:teachers, group:!!s.group,
+    stu:{ name:trim(st.name), roll:trim(st.roll), reg:trim(st.reg), session:trim(st.session), term:trim(st.term), section:trim(st.section), group:trim(st.group) },
+    members:members,
+    wm:!!s.wm, showFac:!!s.fac, bn:!!s.bn, credit:!!s.cr
+  };
+}
+
+/* ------------------------------------------------------------
+   Cover building blocks
+------------------------------------------------------------ */
+var LOGO = 'assets/logo.png';
+var BLANK = '<span class="blank"></span>';
+function logoImg(){ return '<img class="logo" src="'+LOGO+'" alt="University of Barishal logo">'; }
+function val(v, cls){ return v ? esc(v) : '<span class="blank '+(cls||'')+'"></span>'; }
+function kv(rows){
+  var h = '';
+  rows.forEach(function(r){
+    if(r.opt && !r.v) return;
+    h += '<span class="k">'+esc(r.k)+'</span><span class="v">'+val(r.v, r.cls)+'</span>';
+  });
+  return h ? '<div class="kvs">'+h+'</div>' : '';
+}
+function uniNames(d, opts){
+  opts = opts || {};
+  var h = '<div class="h-uni">University of Barishal</div>';
+  if(d.bn) h += '<div class="h-bn">বরিশাল বিশ্ববিদ্যালয়</div>';
+  if(opts.addr !== false) h += '<div class="h-sub">Karnakathi, Barishal-8254, Bangladesh</div>';
+  return h;
+}
+function onWord(d){ return (d.topicOn && !d.isLab) ? '<div class="t-on">on</div>' : ''; }
+function titleBlock(d){
+  var h = '';
+  if(d.isLab && d.expNo) h += '<div class="t-pre">Experiment No. '+esc(d.expNo)+'</div>';
+  h += onWord(d);
+  h += '<div class="t-title">'+(d.title ? esc(d.title) : '<span class="blank wide"></span>')+'</div>';
+  return h;
+}
+function courseKv(d){
+  var rows = [
+    {k:'Course Title', v:d.courseTitle, cls:'mid'},
+    {k:'Course Code',  v:d.courseCode, cls:''}
+  ];
+  if(d.isLab) rows.push({k:'Date of Experiment', v:d.expDate, opt:true});
+  return kv(rows);
+}
+function toBlock(d, extra){
+  var h = '<div class="tb '+(extra||'')+'"><div class="blk-h">Submitted To</div>';
+  d.teachers.forEach(function(t,i){
+    h += '<div style="'+(i?'margin-top:.75em':'')+'">';
+    h += '<div class="p-n">'+val(t.name)+'</div>';
+    if(t.desig) h += '<div class="p-r">'+esc(t.desig)+'</div>';
+    if(t.dept)  h += '<div class="p-d">'+esc(t.dept)+'</div>';
+    h += '<div class="p-u">University of Barishal</div></div>';
+  });
+  return h + '</div>';
+}
+function byBlock(d, extra){
+  var s = d.stu, h = '<div class="tb '+(extra||'')+'"><div class="blk-h">Submitted By</div>';
+  if(!d.group){
+    h += '<div class="p-n">'+val(s.name)+'</div>';
+    h += kv([
+      {k:'Roll No.', v:s.roll},
+      {k:'Reg. No.', v:s.reg, opt:true},
+      {k:'Session', v:s.session, opt:true},
+      {k:'Year & Semester', v:s.term, opt:true},
+      {k:'Section', v:s.section, opt:true}
+    ]).replace('class="kvs"','class="kvs" style="margin-top:.35em"');
+  } else {
+    if(s.group) h += '<div class="p-n" style="margin-bottom:.3em">'+esc(s.group)+'</div>';
+    var rows = d.members.length ? d.members : [{name:'',roll:''},{name:'',roll:''},{name:'',roll:''}];
+    h += '<table class="mem"><thead><tr><th>Member</th><th>Roll No.</th></tr></thead><tbody>';
+    rows.forEach(function(m){ h += '<tr><td>'+val(m.name)+'</td><td>'+val(m.roll)+'</td></tr>'; });
+    h += '</tbody></table>';
+    h += kv([
+      {k:'Session', v:s.session, opt:true},
+      {k:'Year & Semester', v:s.term, opt:true},
+      {k:'Section', v:s.section, opt:true}
+    ]).replace('class="kvs"','class="kvs" style="margin-top:.55em"');
+  }
+  if(d.deptName) h += '<div class="p-d" style="margin-top:.4em">'+esc(d.deptName)+'</div>';
+  h += '<div class="p-u">University of Barishal</div>';
+  return h + '</div>';
+}
+function dateKv(d){ return d.date ? esc(d.date) : '<span class="blank"></span>'; }
+function facLine(d, cls){ return (d.showFac && d.facName) ? '<div class="'+cls+'">'+esc(d.facName)+'</div>' : ''; }
+
+/* ------------------------------------------------------------
+   Six designs
+------------------------------------------------------------ */
+var TPL = {};
+
+TPL.classic = function(d){
+  return '<div class="cv tpl-classic"><div class="frame"><div class="frame-in col" data-fit>'
+   + '<div class="sp" style="flex:.55"></div>'
+   + logoImg() + uniNames(d)
+   + '<div class="orn"><i></i><b></b><i></i></div>'
+   + facLine(d,'c-fac') + (d.deptName ? '<div class="c-dept">'+esc(d.deptName)+'</div>' : '')
+   + '<div class="sp" style="flex:.9"></div>'
+   + '<div class="c-type">'+esc(d.typeLabel)+'</div>'
+   + titleBlock(d)
+   + courseKv(d)
+   + '<div class="sp" style="flex:1"></div>'
+   + '<div class="two">'+toBlock(d)+'<div class="dv"></div>'+byBlock(d)+'</div>'
+   + '<div class="sp" style="flex:.7"></div>'
+   + '<div class="c-date"><span>Date of Submission: </span>'+dateKv(d)+'</div>'
+   + '<div class="sp" style="flex:.55"></div>'
+   + '</div></div></div>';
+};
+
+TPL.band = function(d){
+  return '<div class="cv tpl-band col" data-fit>'
+   + '<div class="b-top"><div class="b-logo">'+logoImg()+'</div><div>'+uniNames(d)+'</div></div>'
+   + '<div class="b-acc"></div>'
+   + '<div class="b-body">'
+   +   '<div class="sp" style="flex:.8"></div>'
+   +   (d.deptName ? '<div class="b-dept">'+esc(d.deptName)+'</div>' : '') + facLine(d,'b-fac')
+   +   '<div class="sp" style="flex:.7"></div>'
+   +   '<div class="b-type">'+esc(d.typeLabel)+'</div><div class="b-bar"></div>'
+   +   titleBlock(d) + courseKv(d)
+   +   '<div class="sp" style="flex:1.1"></div>'
+   +   '<div class="cards"><div class="card">'+toBlock(d)+'</div><div class="card">'+byBlock(d)+'</div></div>'
+   +   '<div class="sp" style="flex:.6"></div>'
+   + '</div>'
+   + '<div class="b-foot"><span>Date of Submission</span><b>'+dateKv(d)+'</b></div>'
+   + '</div>';
+};
+
+TPL.side = function(d){
+  return '<div class="cv tpl-side">'
+   + '<div class="s-band"><div class="s-tile">'+logoImg()+'</div><div class="s-vert"><span>'+esc(d.typeLabel)+'</span></div></div>'
+   + '<div class="s-main" data-fit>'
+   +   uniNames(d)
+   +   '<div class="s-rule"></div>'
+   +   (d.deptName ? '<div class="s-dept">'+esc(d.deptName)+'</div>' : '') + facLine(d,'s-fac')
+   +   '<div class="sp" style="flex:.8"></div>'
+   +   titleBlock(d) + courseKv(d)
+   +   '<div class="sp" style="flex:1"></div>'
+   +   '<div class="rows"><div class="rw">'+toBlockPlain(d,'Submitted To')+'</div><div class="rw">'+byBlockPlain(d)+'</div></div>'
+   +   '<div class="s-date"><span>Date of Submission: </span>'+dateKv(d)+'</div>'
+   + '</div></div>';
+};
+/* side layout wants label in left column and content on the right */
+function splitBlock(html){
+  var m = html.match(/<div class="blk-h">([^<]*)<\/div>([\s\S]*)<\/div>$/);
+  if(!m) return html;
+  return '<div class="blk-h">'+m[1]+'</div><div>'+m[2]+'</div>';
+}
+function toBlockPlain(d){ return splitBlock(toBlock(d)); }
+function byBlockPlain(d){ return splitBlock(byBlock(d)); }
+
+TPL.minimal = function(d){
+  return '<div class="cv tpl-min"><div class="m col" data-fit>'
+   + '<div class="m-head">'+logoImg()+'<div>'+uniNames(d,{addr:false})+'</div></div>'
+   + (d.deptName ? '<div class="m-dept"><b>'+esc(d.deptName)+'</b>'+(d.showFac&&d.facName?', '+esc(d.facName):'')+'</div>' : '')
+   + '<div class="sp" style="flex:1.1"></div>'
+   + '<div class="m-type">'+esc(d.typeLabel)+'</div>'
+   + '<div class="m-tt">'+titleBlock(d)+'</div>'
+   + courseKv(d)
+   + '<div class="sp" style="flex:1.4"></div>'
+   + '<div class="m-two">'+toBlock(d)+byBlock(d)+'</div>'
+   + '<div class="m-date"><span>Date of submission</span><b>'+dateKv(d)+'</b></div>'
+   + '</div></div>';
+};
+
+TPL.panel = function(d){
+  return '<div class="cv tpl-panel"><div class="p-edge"></div><div class="p-line"><i></i><i></i><i></i><i></i></div>'
+   + '<div class="p-in" data-fit>'
+   + '<div class="sp" style="flex:.55"></div>'
+   + logoImg() + uniNames(d)
+   + (d.deptName ? '<div class="p-dept">'+esc(d.deptName)+'</div>' : '') + facLine(d,'p-fac')
+   + '<div class="sp" style="flex:.8"></div>'
+   + '<div class="p-rib">'+esc(d.typeLabel)+'</div>'
+   + titleBlock(d) + courseKv(d)
+   + '<div class="sp" style="flex:1"></div>'
+   + '<div class="legs"><div class="fs"><div class="lg">Submitted To</div>'+stripHead(toBlock(d))+'</div><div class="fs"><div class="lg">Submitted By</div>'+stripHead(byBlock(d))+'</div></div>'
+   + '<div class="sp" style="flex:.7"></div>'
+   + '<div class="p-date"><span>Date of Submission: </span>'+dateKv(d)+'</div>'
+   + '<div class="sp" style="flex:.55"></div>'
+   + '</div></div>';
+};
+function stripHead(html){
+  return html.replace(/<div class="blk-h">[^<]*<\/div>/,'');
+}
+
+TPL.split = function(d){
+  return '<div class="cv tpl-split col" data-fit>'
+   + '<div class="x-top">'
+   +   '<div class="x-h"><div class="x-tile">'+logoImg()+'</div><div>'+uniNames(d)+'</div></div>'
+   +   '<div class="sp"></div>'
+   +   '<div class="x-type">'+esc(d.typeLabel)+'</div>'
+   +   titleBlock(d)
+   +   '<div class="x-dept">'+(d.deptName?esc(d.deptName):'')+(d.showFac&&d.facName?(d.deptName?', ':'')+esc(d.facName):'')+'</div>'
+   + '</div>'
+   + '<div class="x-bot">'
+   +   courseKv(d)
+   +   '<div class="sp" style="flex:1"></div>'
+   +   '<div class="x-two">'+toBlock(d)+byBlock(d)+'</div>'
+   +   '<div class="x-date"><span>Date of submission</span><b>'+dateKv(d)+'</b></div>'
+   + '</div></div>';
+};
+
+function pageHTML(s, d, o){
+  o = o || {};
+  var style = '--c1:'+s.c1+';--c2:'+s.c2+';--ts:'+(s.ts/100);
+  var inner = (TPL[s.design] || TPL.classic)(d);
+  var h = '<div class="page" data-font="'+esc(s.font)+'" style="'+style+'">';
+  if(d.wm) h += '<img class="wm" src="'+LOGO+'" alt="">';
+  h += inner;
+  if(d.credit) h += '<div class="cr">Cover made with Cover Page Maker by Anindo Paul Sourav</div>';
+  return h + '</div>';
+}
+
+/* ------------------------------------------------------------
+   Preview rendering, fit-to-page and scaling
+------------------------------------------------------------ */
+var pageScale = $('#pageScale'), sheet = $('#sheet'), sscroll = $('#sscroll');
+
+function renderPreview(){
+  var d = compute(S);
+  pageScale.innerHTML = pageHTML(S, d);
+  fitPage();
+  layoutSheet();
+}
+function fitPage(){
+  var page = $('.page', pageScale); if(!page) return;
+  var box = $('[data-fit]', page); if(!box) return;
+  var f = 1; page.style.setProperty('--fit', 1);
+  var guard = 0;
+  while(box.scrollHeight > box.clientHeight + 1 && f > 0.5 && guard++ < 60){
+    f -= 0.015; page.style.setProperty('--fit', f.toFixed(3));
+  }
+}
+function pickScale(){
+  var w = sscroll.clientWidth, h = sscroll.clientHeight;
+  var cs = getComputedStyle(sscroll), pad = parseFloat(cs.paddingLeft) || 0, padV = parseFloat(cs.paddingTop) || 0;
+  var aw = w - pad*2, ah = h - padV*2;
+  var wide = window.matchMedia('(min-width:1020px)').matches;
+  var s = wide ? Math.min(aw/PW, ah/PH) : aw/PW;
+  return Math.max(.15, s);
+}
+function layoutSheet(){
+  var base = pickScale(), s = base * ui.zoom;
+  sheet.style.width = (PW*s)+'px';
+  sheet.style.height = (PH*s)+'px';
+  pageScale.style.transform = 'scale('+s+')';
+  $('#zVal').textContent = ui.zoom === 1 ? 'Fit' : Math.round(ui.zoom*100)+'%';
+}
+window.addEventListener('resize', function(){ layoutSheet(); layoutThumbs(); });
+if(window.ResizeObserver){ new ResizeObserver(function(){ layoutSheet(); }).observe(sscroll); }
+
+$('#zIn').addEventListener('click', function(){ ui.zoom = Math.min(2.2, +(ui.zoom+.15).toFixed(2)); layoutSheet(); });
+$('#zOut').addEventListener('click', function(){ ui.zoom = Math.max(.5, +(ui.zoom-.15).toFixed(2)); layoutSheet(); });
+$('#zFit').addEventListener('click', function(){ ui.zoom = 1; layoutSheet(); });
+
+/* ------------------------------------------------------------
+   Tabs
+------------------------------------------------------------ */
+function setTab(t){
+  ui.tab = t;
+  document.body.setAttribute('data-tab', t);
+  var panelTab = (t === 'preview') ? 'details' : t;
+  $$('.pane').forEach(function(p){ p.classList.toggle('on', p.id === 'pane-'+panelTab); });
+  $$('.ptab').forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-tab') === panelTab ? 'true':'false'); });
+  $$('.mnav button').forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-tab') === t ? 'true':'false'); });
+  $('#pbody').scrollTop = 0;
+  if(t === 'design') renderDesignPane();
+  if(t === 'preview'){ requestAnimationFrame(function(){ renderPreview(); }); }
+}
+$$('.ptab').forEach(function(b){ b.addEventListener('click', function(){ setTab(b.getAttribute('data-tab')); }); });
+$$('.mnav button').forEach(function(b){ b.addEventListener('click', function(){ setTab(b.getAttribute('data-tab')); }); });
+
+/* ------------------------------------------------------------
+   Details pane: static bindings
+------------------------------------------------------------ */
+function changed(){ save(); renderPreview(); }
+
+$$('[data-bind]').forEach(function(el){
+  el.addEventListener('input', function(){
+    setPath(S, el.getAttribute('data-bind'), el.value);
+    if(el.getAttribute('data-bind') === 'dept') return;
+    changed();
+  });
+});
+$('#btnToday').addEventListener('click', function(){
+  S.date = todayISO(); $('[data-bind="date"]').value = S.date; changed();
+});
+$('#customType').addEventListener('input', function(){ S.customType = this.value; changed(); });
+
+/* document type chips */
+function buildTypeChips(){
+  var box = $('#typeChips'); box.innerHTML = '';
+  Object.keys(TYPES).forEach(function(k){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = TYPES[k].label; b.setAttribute('data-t', k);
+    b.setAttribute('aria-pressed', S.type === k ? 'true':'false');
+    b.addEventListener('click', function(){ S.type = k; applyType(); changed(); });
+    box.appendChild(b);
+  });
+}
+function applyType(){
+  var T = TYPES[S.type];
+  $$('#typeChips .chip').forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-t') === S.type ? 'true':'false'); });
+  $('#titleLabel').textContent = T.topic;
+  $('#titleInput').placeholder = T.ph || '';
+  $('#labExtra').style.display = T.lab ? '' : 'none';
+  $('#customTypeWrap').style.display = T.custom ? '' : 'none';
+}
+
+/* department select */
+function buildDeptSelect(){
+  var sel = $('#deptSel'), h = '<option value="">Select your department</option>';
+  FACS.forEach(function(f){
+    var list = DEPTS.filter(function(x){ return x.faculty === f.id; });
+    h += '<optgroup label="'+esc(f.name)+'">';
+    list.forEach(function(x){ h += '<option value="'+x.code+'">'+esc(x.name)+'</option>'; });
+    h += '</optgroup>';
+  });
+  sel.innerHTML = h; sel.value = S.dept || '';
+}
+$('#deptSel').addEventListener('change', function(){
+  S.dept = this.value;
+  /* drop teacher choices that belong to the old department */
+  S.teachers.forEach(function(t){
+    if(t.dept) return;
+    if(t.sel && t.sel !== '__manual'){
+      var ok = teacherList(S.dept).some(function(x){ return x[0] === t.sel; });
+      if(!ok){ t.sel = ''; t.desig = ''; }
+    }
+  });
+  renderTeachers(); changed();
+});
+
+/* teachers */
+function teacherRowHTML(t, i){
+  var code = t.dept || S.dept, list = teacherList(code);
+  var h = '<div class="tcard" data-i="'+i+'"><div class="tcard-h"><span>Teacher '+(i+1)+'</span>';
+  if(i > 0) h += '<button class="btn small ghost" type="button" data-act="rm">Remove</button>';
+  h += '</div>';
+
+  h += '<label class="fld"><span class="l">Teacher&rsquo;s department</span><select data-f="dept">';
+  h += '<option value="">Same as my department</option>';
+  DEPTS.forEach(function(x){ h += '<option value="'+x.code+'"'+(t.dept===x.code?' selected':'')+'>'+esc(x.name)+'</option>'; });
+  h += '</select></label>';
+
+  h += '<label class="fld"><span class="l">Teacher</span><select data-f="sel">';
+  h += '<option value="">'+(code ? 'Select a teacher' : 'Choose your department first')+'</option>';
+  list.forEach(function(x){
+    h += '<option value="'+esc(x[0])+'"'+(t.sel===x[0]?' selected':'')+'>'+esc(x[0])+' — '+esc(x[1])+(x[2]?' (study leave)':'')+'</option>';
+  });
+  h += '<option value="__manual"'+(t.sel==='__manual'?' selected':'')+'>Teacher not listed — type the name</option></select></label>';
+
+  if(t.sel === '__manual'){
+    h += '<label class="fld"><span class="l">Teacher&rsquo;s name</span><input type="text" data-f="name" value="'+esc(t.name)+'" placeholder="e.g. Dr. Full Name" autocomplete="off"></label>';
+  }
+  h += '<label class="fld"><span class="l">Designation</span><select data-f="desig"><option value="">No designation</option>';
+  DESIGS.forEach(function(x){ h += '<option value="'+esc(x)+'"'+(t.desig===x?' selected':'')+'>'+esc(x)+'</option>'; });
+  h += '<option value="__custom"'+(t.desig==='__custom'?' selected':'')+'>Other — type it</option></select></label>';
+  if(t.desig === '__custom'){
+    h += '<label class="fld"><span class="l">Designation text</span><input type="text" data-f="cdesig" value="'+esc(t.cdesig)+'" placeholder="e.g. Senior Lecturer" autocomplete="off"></label>';
+  }
+  return h + '</div>';
+}
+function renderTeachers(){
+  $('#teachers').innerHTML = S.teachers.map(teacherRowHTML).join('');
+  $('#btnAddTeacher').style.display = S.teachers.length >= 3 ? 'none' : '';
+}
+$('#teachers').addEventListener('input', function(e){
+  var el = e.target, card = el.closest('.tcard'); if(!card) return;
+  var t = S.teachers[+card.getAttribute('data-i')], f = el.getAttribute('data-f');
+  if(f === 'name' || f === 'cdesig'){ t[f] = el.value; changed(); }
+});
+$('#teachers').addEventListener('change', function(e){
+  var el = e.target, card = el.closest('.tcard'); if(!card) return;
+  var t = S.teachers[+card.getAttribute('data-i')], f = el.getAttribute('data-f');
+  if(!f) return;
+  if(f === 'dept'){
+    t.dept = el.value; t.sel = ''; t.desig = '';
+  } else if(f === 'sel'){
+    t.sel = el.value;
+    if(el.value && el.value !== '__manual'){
+      var hit = teacherList(t.dept || S.dept).filter(function(x){ return x[0] === el.value; })[0];
+      if(hit) t.desig = hit[1];
+    }
+  } else if(f === 'desig'){
+    t.desig = el.value;
+  }
+  renderTeachers(); changed();
+});
+$('#teachers').addEventListener('click', function(e){
+  var b = e.target.closest('[data-act="rm"]'); if(!b) return;
+  var i = +b.closest('.tcard').getAttribute('data-i');
+  S.teachers.splice(i,1); renderTeachers(); changed();
+});
+$('#btnAddTeacher').addEventListener('click', function(){
+  if(S.teachers.length >= 3) return;
+  S.teachers.push(newTeacher()); renderTeachers(); changed();
+});
+
+/* individual / group */
+function applyMode(){
+  $$('.seg button').forEach(function(b){ b.setAttribute('aria-pressed', (b.getAttribute('data-mode') === 'group') === S.group ? 'true':'false'); });
+  $('#soloBox').style.display = S.group ? 'none' : '';
+  $('#groupBox').style.display = S.group ? '' : 'none';
+}
+$$('.seg button').forEach(function(b){
+  b.addEventListener('click', function(){ S.group = b.getAttribute('data-mode') === 'group'; applyMode(); changed(); });
+});
+function renderMembers(){
+  $('#members').innerHTML = S.members.map(function(m,i){
+    return '<div class="mrow" data-i="'+i+'"><input type="text" data-m="name" value="'+esc(m.name)+'" placeholder="Member '+(i+1)+'" aria-label="Member '+(i+1)+' name" autocomplete="off">'
+         + '<input type="text" data-m="roll" value="'+esc(m.roll)+'" placeholder="Roll" aria-label="Member '+(i+1)+' roll" autocomplete="off">'
+         + '<button class="x" type="button" data-act="rmm" aria-label="Remove member '+(i+1)+'"'+(S.members.length<=1?' disabled':'')+'>&times;</button></div>';
+  }).join('');
+  $('#btnAddMember').style.display = S.members.length >= 12 ? 'none' : '';
+}
+$('#members').addEventListener('input', function(e){
+  var el = e.target, row = el.closest('.mrow'); if(!row || !el.getAttribute('data-m')) return;
+  S.members[+row.getAttribute('data-i')][el.getAttribute('data-m')] = el.value; changed();
+});
+$('#members').addEventListener('click', function(e){
+  var b = e.target.closest('[data-act="rmm"]'); if(!b || S.members.length <= 1) return;
+  S.members.splice(+b.closest('.mrow').getAttribute('data-i'),1); renderMembers(); changed();
+});
+$('#btnAddMember').addEventListener('click', function(){
+  S.members.push({name:'',roll:''}); renderMembers(); changed();
+  var rows = $$('#members .mrow'); var last = rows[rows.length-1]; if(last) last.querySelector('input').focus();
+});
+
+/* ------------------------------------------------------------
+   Design pane
+------------------------------------------------------------ */
+function sampleState(){
+  var s = JSON.parse(JSON.stringify(S));
+  s.type = 'assignment'; s.title = 'Impact of Climate Change on Coastal Erosion';
+  s.courseTitle = 'Coastal Processes'; s.courseCode = 'ABC-2101';
+  s.dept = S.dept || 'GLM'; s.group = false; s.wm = false; s.cr = false; s.ts = 100;
+  s.teachers = [ { dept:'', sel:'__manual', name:'Dr. Teacher Name', desig:'Professor', cdesig:'' } ];
+  s.student = { name:'Student Full Name', roll:'23 ABC 001', reg:'', session:'2022-23', term:'3rd Year, 1st Semester', section:'', group:'' };
+  s.date = todayISO();
+  return s;
+}
+function renderDesignPane(){
+  var ss = sampleState(), grid = $('#designGrid'), h = '';
+  DESIGNS.forEach(function(x){
+    var s2 = Object.assign({}, ss, {design:x.id}), d = compute(s2);
+    h += '<button type="button" class="dcard" data-d="'+x.id+'" aria-pressed="'+(S.design===x.id)+'"><div class="tw"><div class="tp">'+pageHTML(s2,d)+'</div></div><span class="n">'+esc(x.name)+'</span></button>';
+  });
+  grid.innerHTML = h;
+  layoutThumbs();
+  $$('.dcard', grid).forEach(function(b){
+    b.addEventListener('click', function(){
+      S.design = b.getAttribute('data-d');
+      $$('.dcard', grid).forEach(function(c){ c.setAttribute('aria-pressed', c === b ? 'true':'false'); });
+      changed();
+    });
+  });
+}
+function layoutThumbs(){
+  $$('.dcard .tw').forEach(function(tw){
+    var w = tw.clientWidth; if(!w) return;
+    var tp = $('.tp', tw), s = w / PW;
+    tp.style.transform = 'scale('+s+')';
+  });
+}
+function buildThemes(){
+  var g = $('#themeGrid'), h = '';
+  THEMES.forEach(function(t){
+    var on = (S.c1.toLowerCase() === t.c1 && S.c2.toLowerCase() === t.c2);
+    h += '<button type="button" class="sw" data-th="'+t.id+'" aria-pressed="'+on+'"><i style="background:linear-gradient(135deg,'+t.c1+' 50%,'+t.c2+' 50%)"></i><span>'+esc(t.name)+'</span></button>';
+  });
+  g.innerHTML = h;
+  $('#c1In').value = S.c1; $('#c2In').value = S.c2;
+}
+$('#themeGrid').addEventListener('click', function(e){
+  var b = e.target.closest('.sw'); if(!b) return;
+  var t = THEMES.filter(function(x){ return x.id === b.getAttribute('data-th'); })[0];
+  S.theme = t.id; S.c1 = t.c1; S.c2 = t.c2;
+  buildThemes(); renderDesignPane(); changed();
+});
+function customColor(){
+  S.c1 = $('#c1In').value; S.c2 = $('#c2In').value; S.theme = 'custom';
+  $$('#themeGrid .sw').forEach(function(b){
+    var t = THEMES.filter(function(x){ return x.id === b.getAttribute('data-th'); })[0];
+    b.setAttribute('aria-pressed', (t.c1 === S.c1.toLowerCase() && t.c2 === S.c2.toLowerCase()) ? 'true':'false');
+  });
+  changed();
+}
+$('#c1In').addEventListener('input', customColor);
+$('#c2In').addEventListener('input', customColor);
+$('#c1In').addEventListener('change', renderDesignPane);
+$('#c2In').addEventListener('change', renderDesignPane);
+
+$$('#fontGrid .fbtn').forEach(function(b){
+  b.addEventListener('click', function(){
+    S.font = b.getAttribute('data-f'); applyFont(); renderDesignPane(); changed();
+  });
+});
+function applyFont(){ $$('#fontGrid .fbtn').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-f') === S.font ? 'true':'false'); }); }
+
+$('#tsRange').addEventListener('input', function(){ S.ts = +this.value; $('#tsVal').textContent = this.value+'%'; changed(); });
+function bindToggle(id, key){
+  $(id).addEventListener('change', function(){ S[key] = this.checked; changed(); if(ui.tab==='design') renderDesignPane(); });
+}
+bindToggle('#optWm','wm'); bindToggle('#optFac','fac'); bindToggle('#optBn','bn'); bindToggle('#optCr','cr');
+
+$('#btnReset').addEventListener('click', function(){
+  if(!window.confirm('Clear all the details you typed and reset the design?')) return;
+  S = defaults(); try{ localStorage.removeItem(STORE); }catch(e){}
+  syncAll(); renderPreview(); renderDesignPane();
+});
+
+/* ------------------------------------------------------------
+   Print
+------------------------------------------------------------ */
+function doPrint(){
+  if(ui.tab !== 'preview' && window.matchMedia('(max-width:1019px)').matches){ setTab('preview'); }
+  var go = function(){ renderPreview(); setTimeout(function(){ window.print(); }, 60); };
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(go); } else { go(); }
+}
+$('#btnPrint').addEventListener('click', doPrint);
+window.addEventListener('beforeprint', function(){ fitPage(); });
+document.addEventListener('keydown', function(e){
+  if((e.ctrlKey || e.metaKey) && (e.key === 'p' || e.key === 'P')){ e.preventDefault(); doPrint(); }
+});
+
+/* ------------------------------------------------------------
+   Sync UI from state, init
+------------------------------------------------------------ */
+function syncAll(){
+  $$('[data-bind]').forEach(function(el){
+    var v = getPath(S, el.getAttribute('data-bind')); el.value = v == null ? '' : v;
+  });
+  $('#customType').value = S.customType;
+  buildTypeChips(); applyType();
+  buildDeptSelect(); renderTeachers(); applyMode(); renderMembers();
+  buildThemes(); applyFont();
+  $('#tsRange').value = S.ts; $('#tsVal').textContent = S.ts+'%';
+  $('#optWm').checked = S.wm; $('#optFac').checked = S.fac; $('#optBn').checked = S.bn; $('#optCr').checked = S.cr;
+}
+
+load();
+syncAll();
+renderPreview();
+setTab('details');
+if(document.fonts && document.fonts.ready){
+  document.fonts.ready.then(function(){ renderPreview(); layoutThumbs(); });
+}
+window.__BU = { get state(){ return S; }, set state(v){ S = v; syncAll(); renderPreview(); }, renderPreview:renderPreview, setTab:setTab, renderDesignPane:renderDesignPane, compute:compute };
+})();
+</script>
+</body>
+</html>
