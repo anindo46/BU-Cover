@@ -1933,6 +1933,7 @@ function doExport(kind){
   renderCanvas().then(function(canvas){
     if(kind === 'pdf'){ makePDF(canvas).save(fileName('pdf')); toast('PDF downloaded'); }
     else { saveBlob(buildDocx(canvas), fileName('docx')); toast('Word file downloaded'); }
+    try{ if(window.buTrackExport) window.buTrackExport(kind); }catch(e){}
   }).catch(function(e){
     if(window.console) console.error(e);
     toast('Could not make the file (' + String((e && e.message) || e).slice(0,80) + '). Please try again.', 7000);
@@ -2065,5 +2066,6 @@ if(document.fonts && document.fonts.ready){
 window.__BU = { get state(){ return S; }, set state(v){ S = v; syncAll(); renderPreview(); }, renderPreview:renderPreview, setTab:setTab, renderDesignPane:renderDesignPane, compute:compute, renderCanvas:renderCanvas, buildDocx:buildDocx };
 })();
 </script>
+<script src="stats.js"></script>
 </body>
 </html>
