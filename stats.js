@@ -7,7 +7,7 @@
 var FB = {
   /* If your database is not in the US region, copy the exact URL from the Firebase console, e.g.
      https://anonymous-1ba39-default-rtdb.asia-southeast1.firebasedatabase.app */
-  url:  'https://anonymous-1ba39-default-rtdb.firebaseio.com',
+  url:  'https://anonymous-1ba39-default-rtdb.asia-southeast1.firebasedatabase.app',
   win:  100000,   /* a visitor counts as online if seen in the last 100 s */
   beat: 30000,    /* heartbeat every 30 s */
   poll: 20000     /* refresh numbers every 20 s */
@@ -38,15 +38,15 @@ var users = $('#ucount');
 if(!users || !users.parentNode) return;
 
 var onl = document.createElement('div');
-onl.className = 'ucount'; onl.id = 'onlineStat'; onl.hidden = true;
+onl.className = 'ucount'; onl.id = 'onlineStat';
 onl.title = 'People using this tool right now';
-onl.innerHTML = '<span class="dot" aria-hidden="true"></span><b id="onlineN">0</b><span class="ul">online</span>';
+onl.innerHTML = '<span class="dot" aria-hidden="true"></span><b id="onlineN">–</b><span class="ul">online</span>';
 users.parentNode.insertBefore(onl, users);
 
 var exp = document.createElement('div');
-exp.className = 'ucount'; exp.id = 'expStat'; exp.hidden = true;
+exp.className = 'ucount'; exp.id = 'expStat';
 exp.title = 'PDF and Word files downloaded';
-exp.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg><b id="expN">0</b><span class="ul">exports</span>';
+exp.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg><b id="expN">–</b><span class="ul">exports</span>';
 users.parentNode.insertBefore(exp, users.nextSibling);
 
 /* ---------- Firebase helpers ---------- */
