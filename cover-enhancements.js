@@ -1,6 +1,8 @@
 /* Add before </body>, after the main script. */
 (function(){
 'use strict';
+if(window.__BUX) return;
+window.__BUX = true;
 var REPORT_TO = 'anindo.glm@gmail.com';   /* "wrong designation" reports go here */
 var UPDATED = window.BU_TEACHERS_UPDATED || 'December 2026';
 var WARN_FIT = 0.7, EMU = 9525, PW = 793.7;
@@ -37,6 +39,72 @@ function checkFit(){
 new MutationObserver(checkFit).observe($('#pageScale'), {childList:true});
 if(window.ResizeObserver) new ResizeObserver(checkFit).observe($('#sscroll'));
 
+/* ---------- report / suggestion form ---------- */
+st.textContent +=
+ '.fb-open{width:100%;margin-top:14px}'+
+ '.fb-back{position:fixed;inset:0;z-index:90;background:rgba(23,32,58,.5);display:flex;align-items:center;justify-content:center;padding:14px}'+
+ '.fb-back[hidden]{display:none}'+
+ '.fb{background:#fff;color:var(--ink);border-radius:14px;padding:18px;width:100%;max-width:440px;max-height:100%;overflow:auto}'+
+ '.fb h2{margin:0 0 12px;font-size:17px;color:var(--navy)}'+
+ '.fb textarea{height:130px;padding:10px 12px;resize:vertical;font-size:16px}'+
+ '.fb input,.fb select{font-size:16px}'+
+ '.fb .hp{position:absolute;left:-9999px}'+
+ '.fb-msg{font-size:13.5px;margin:0 0 10px;min-height:1em}'+
+ '.fb-act{display:flex;justify-content:flex-end;gap:8px}';
+var opener = document.createElement('button');
+opener.type = 'button'; opener.className = 'btn fb-open'; opener.textContent = 'Report a problem or suggest something';
+var credit = $('#pane-details .credit');
+if(credit) credit.before(opener); else $('#pane-details').appendChild(opener);
+var back = document.createElement('div'); back.className = 'fb-back'; back.hidden = true;
+back.innerHTML = '<div class="fb" role="dialog" aria-modal="true" aria-labelledby="fbH"><h2 id="fbH">Report or suggestion</h2>'
+  + '<label class="fld"><span class="l">Type</span><select id="fbType"><option>Problem</option><option>Suggestion</option><option>Wrong designation</option></select></label>'
+  + '<label class="fld"><span class="l">Message</span><textarea id="fbText" maxlength="2000"></textarea></label>'
+  + '<label class="fld"><span class="l">Your email <em>(optional, for a reply)</em></span><input type="text" id="fbMail" inputmode="email" autocomplete="email"></label>'
+  + '<input type="text" class="hp" id="fbHoney" tabindex="-1" autocomplete="off" aria-hidden="true">'
+  + '<p class="fb-msg" id="fbMsg" role="status"></p>'
+  + '<div class="fb-act"><button type="button" class="btn" id="fbClose">Close</button><button type="button" class="btn primary" id="fbSend">Send</button></div></div>';
+document.body.appendChild(back);
+var fbType = $('#fbType'), fbText = $('#fbText'), fbMail = $('#fbMail'), fbMsg = $('#fbMsg'), fbSend = $('#fbSend'), lastFocus = null;
+function openFeedback(type, text){
+  lastFocus = document.activeElement;
+  if(type){ fbType.value = type; fbText.value = text || ''; }
+  fbMsg.textContent = ''; back.hidden = false; fbText.focus();
+}
+function closeFeedback(){ back.hidden = true; if(lastFocus && lastFocus.isConnected) lastFocus.focus(); }
+opener.onclick = function(){ openFeedback(); };
+$('#fbClose').onclick = closeFeedback;
+back.addEventListener('click', function(e){ if(e.target === back) closeFeedback(); });
+document.addEventListener('keydown', function(e){
+  if(back.hidden) return;
+  if(e.key === 'Escape') closeFeedback();
+  if(e.key === 'Tab'){ /* keep keyboard focus inside the form */
+    var f = all('select,textarea,input:not(.hp),button:not([disabled])', back), first = f[0], last = f[f.length-1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+});
+fbSend.onclick = function(){
+  var text = fbText.value.trim(), mail = fbMail.value.trim();
+  if(!text){ fbMsg.textContent = 'Please write a message first.'; fbText.focus(); return; }
+  if(mail && !/^\S+@\S+\.\S+$/.test(mail)){ fbMsg.textContent = 'Please check your email address, or leave it empty.'; fbMail.focus(); return; }
+  var data = { _subject:'Cover Page Maker: ' + fbType.value, _honey:$('#fbHoney').value, Type:fbType.value, Message:text, Browser:navigator.userAgent };
+  if(mail) data.email = mail;
+  fbSend.disabled = true; fbMsg.textContent = 'Sending\u2026';
+  var ctl = window.AbortController ? new AbortController() : null;
+  var timer = setTimeout(function(){ if(ctl) ctl.abort(); }, 15000);
+  fetch('https://formsubmit.co/ajax/' + REPORT_TO, { method:'POST', signal: ctl ? ctl.signal : undefined,
+    headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data) })
+    .then(function(r){ return r.json(); })
+    .then(function(j){ if(String(j.success) !== 'true') throw new Error(j.message); fbText.value = ''; fbMsg.textContent = 'Sent. Thank you.'; })
+    .catch(function(){
+      fbMsg.textContent = 'Could not send. ';
+      var a = document.createElement('a'); a.textContent = 'Email it instead';
+      a.href = 'mailto:' + REPORT_TO + '?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(text);
+      fbMsg.appendChild(a);
+    })
+    .then(function(){ clearTimeout(timer); fbSend.disabled = false; });
+};
+
 /* ---------- teacher directory notes ---------- */
 function note(text, cls){ var p = document.createElement('p'); p.className = 'tnote ' + (cls||''); p.textContent = text; return p; }
 function decorate(){
@@ -53,23 +121,10 @@ function decorate(){
     a.href = '#'; a.textContent = 'Report a wrong designation';
     a.onclick = function(e){
       e.preventDefault();
-      if(a.dataset.busy) return;
-      var fix = window.prompt('What is the correct designation?');
-      if(!fix || !fix.trim()) return;
-      var data = { _subject:'Teacher list correction', Teacher: t.sel === '__manual' ? t.name : t.sel,
-        Department: t.dept || S.dept, Shown: t.desig, Correct: fix.trim() };
-      function fail(){
-        a.textContent = 'Not sent. Tap to email it instead';
-        a.onclick = null;
-        a.href = 'mailto:' + REPORT_TO + '?subject=' + encodeURIComponent(data._subject) + '&body=' +
-          encodeURIComponent('Teacher: '+data.Teacher+'\nDepartment: '+data.Department+'\nShown: '+data.Shown+'\nCorrect: '+data.Correct);
-      }
-      a.dataset.busy = '1'; a.textContent = 'Sending report\u2026';
-      fetch('https://formsubmit.co/ajax/' + REPORT_TO, { method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data) })
-        .then(function(r){ return r.json(); })
-        .then(function(j){ if(String(j.success) !== 'true') throw new Error(j.message); a.textContent = 'Report sent. Thank you.'; })
-        .catch(function(){ delete a.dataset.busy; fail(); });
+      var cur = window.__BU.state, now = cur.teachers[+card.getAttribute('data-i')] || t;
+      var name = now.sel === '__manual' ? now.name : now.sel;
+      openFeedback('Wrong designation', 'Teacher: ' + (name || '') + '\nDepartment: ' + (now.dept || cur.dept || '') +
+        '\nShown: ' + (now.desig === '__custom' ? now.cdesig : now.desig) + '\nCorrect designation: ');
     };
     p.appendChild(a); card.appendChild(p);
   });
@@ -247,9 +302,12 @@ function makeHost(){
 }
 function fileName(){
   var d = window.__BU.compute(window.__BU.state);
-  return ([d.typeLabel, d.courseCode, d.group ? d.stu.group : d.stu.name, d.stu.roll].filter(Boolean).join('_').replace(/[\\\/:*?"<>|\s]+/g,'_') || 'Cover_Page') + '.docx';
+  return ([d.typeLabel, d.courseCode, d.group ? (d.stu.group || 'Group') : d.stu.name, d.stu.roll].filter(Boolean).join('_').replace(/[\\\/:*?"<>|\s]+/g,'_') || 'Cover_Page') + '.docx';
 }
+var wordBusy = false;
 function exportWord(){
+  if(wordBusy) return;
+  wordBusy = true;
   var toast = $('#toast'), host;
   function say(m){ toast.textContent = m; toast.classList.add('on'); setTimeout(function(){ toast.classList.remove('on'); }, 4000); }
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){
@@ -262,7 +320,7 @@ function exportWord(){
     say('Editable Word file downloaded');
     if(window.buTrackExport) window.buTrackExport('docx');
   }).catch(function(e){ console.error(e); say('Could not make the Word file. Please try again.'); })
-    .then(function(){ if(host) host.remove(); });
+    .then(function(){ if(host) host.remove(); wordBusy = false; });
 }
 /* take over only the Word menu item; PDF and Print stay as they are */
 window.addEventListener('click', function(e){
