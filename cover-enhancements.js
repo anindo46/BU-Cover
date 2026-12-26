@@ -155,6 +155,102 @@ window.addEventListener('popstate', removeReport);
 window.addEventListener('message', function(e){ if(rp && e.data === 'bu-report-close') dismissReport(); });
 document.addEventListener('keydown', function(e){ if(rp && e.key === 'Escape') dismissReport(); });
 
+/* ---------- roll number -> session and department (e.g. 21GLM 046) ---------- */
+function fromRoll(v){
+  var m = String(v).match(/^\s*(\d{2})[\s-]*([A-Za-z]{3})(?![A-Za-z])[\s-]*\d/);
+  if(!m) return null;
+  var code = m[2].toUpperCase();
+  return {
+    session: (2000 + (+m[1]) - 1) + '-' + m[1],
+    dept: (window.BU_DEPARTMENTS || []).some(function(d){ return d.code === code; }) ? code : ''
+  };
+}
+var auto = { session:'', dept:'' };
+function isRoll(el){
+  if(!el || !el.matches) return false;
+  if(el.matches('[data-bind="student.roll"]')) return true;
+  return el.matches('#members .mrow[data-i="0"] [data-m="roll"]'); /* group: first member */
+}
+/* remember what the old roll would give, so correcting a roll also corrects what it filled */
+document.addEventListener('focusin', function(e){
+  if(isRoll(e.target)) auto = fromRoll(e.target.value) || { session:'', dept:'' };
+});
+document.addEventListener('input', function(e){
+  if(!isRoll(e.target)) return;
+  var r = fromRoll(e.target.value); if(!r) return;
+  var ses = $('[data-bind="student.session"]'), dep = $('#deptSel');
+  /* never replace something the student chose themselves */
+  if(!ses.value || ses.value === auto.session){
+    if(ses.value !== r.session){ ses.value = r.session; ses.dispatchEvent(new Event('input', { bubbles:true })); }
+    auto.session = r.session;
+  }
+  if(r.dept && (!dep.value || dep.value === auto.dept)){
+    if(dep.value !== r.dept){ dep.value = r.dept; dep.dispatchEvent(new Event('change', { bubbles:true })); }
+    auto.dept = r.dept;
+  }
+});
+
+/* ---------- share link: course, teacher, title and design. Never names or rolls ---------- */
+var SHARE_TEXT = ['customType','title','expNo','expDate','date','courseTitle','courseCode'];
+var SHARE_TYPES = ['assignment','lab','term','project','casestudy','field','presentation','report','other'];
+var SHARE_DESIGNS = ['classic','band','side','minimal','panel','split'];
+function shareLink(){
+  var S = window.__BU.state, o = {};
+  SHARE_TEXT.concat(['type','dept','design','theme','c1','c2','font','ts']).forEach(function(k){ o[k] = S[k]; });
+  o.teachers = S.teachers;
+  var b = btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return location.href.split('#')[0] + '#s=' + b;
+}
+function applyShared(){
+  var m = location.hash.match(/^#s=([\w-]+)$/); if(!m || !window.__BU) return;
+  try{ history.replaceState(history.state, '', location.href.split('#')[0]); }catch(e){}
+  var o;
+  try{ o = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))))); }catch(e){ o = null; }
+  var toast = $('#toast');
+  function say(t){ toast.textContent = t; toast.classList.add('on'); setTimeout(function(){ toast.classList.remove('on'); }, 5000); }
+  if(!o || typeof o !== 'object'){ say('This share link is broken. Ask for it again.'); return; }
+  /* a link can be edited by anyone, so every value is checked */
+  function str(v){ return typeof v === 'string' ? v.slice(0,300) : ''; }
+  function dept(v){ return (window.BU_DEPARTMENTS || []).some(function(d){ return d.code === v; }) ? v : ''; }
+  var S = JSON.parse(JSON.stringify(window.__BU.state));
+  SHARE_TEXT.forEach(function(k){ S[k] = str(o[k]); });
+  if(SHARE_TYPES.indexOf(o.type) >= 0) S.type = o.type;
+  if(SHARE_DESIGNS.indexOf(o.design) >= 0) S.design = o.design;
+  if(['serif','sans','mix'].indexOf(o.font) >= 0) S.font = o.font;
+  ['c1','c2'].forEach(function(k){ if(/^#[0-9a-f]{6}$/i.test(o[k])) S[k] = o[k]; });
+  S.theme = str(o.theme);
+  if(o.ts >= 85 && o.ts <= 115) S.ts = +o.ts;
+  S.dept = dept(o.dept) || S.dept;
+  var list = (Array.isArray(o.teachers) ? o.teachers : []).slice(0,3).map(function(t){
+    t = t || {};
+    return { dept:dept(t.dept), sel:str(t.sel), name:str(t.name), desig:str(t.desig), cdesig:str(t.cdesig) };
+  });
+  if(list.length) S.teachers = list;
+  window.__BU.state = S;
+  $('#titleInput').dispatchEvent(new Event('input', { bubbles:true })); /* saves */
+  say('Shared details added. Now type your name and roll.');
+}
+var shareBtn = document.createElement('button');
+shareBtn.type = 'button'; shareBtn.className = 'btn fb-open-share'; shareBtn.textContent = '\uD83D\uDD17 Share with your group';
+shareBtn.style.cssText = 'width:100%;margin-top:14px';
+opener.before(shareBtn);
+var shareHint = document.createElement('p');
+shareHint.className = 'tnote'; shareHint.style.marginTop = '6px';
+shareHint.textContent = 'Sends course, teacher, title and design. Your name and roll are not included.';
+opener.before(shareHint);
+shareBtn.onclick = function(){
+  var link = shareLink(), toast = $('#toast');
+  function copied(){ toast.textContent = 'Link copied. Send it to your group.'; toast.classList.add('on'); setTimeout(function(){ toast.classList.remove('on'); }, 4000); }
+  function copy(){
+    if(navigator.clipboard) navigator.clipboard.writeText(link).then(copied, function(){ window.prompt('Copy this link', link); });
+    else window.prompt('Copy this link', link);
+  }
+  if(navigator.share) navigator.share({ title:'Cover page details', url:link }).catch(function(e){ if(e.name !== 'AbortError') copy(); });
+  else copy();
+};
+applyShared();
+window.addEventListener('hashchange', applyShared);
+
 /* ---------- teacher directory notes ---------- */
 function note(text, cls){ var p = document.createElement('p'); p.className = 'tnote ' + (cls||''); p.textContent = text; return p; }
 function decorate(){
