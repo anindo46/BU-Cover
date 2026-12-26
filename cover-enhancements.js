@@ -4,6 +4,7 @@
 if(window.__BUX) return;
 window.__BUX = true;
 var REPORT_TO = 'anindo.glm@gmail.com';   /* "wrong designation" reports go here */
+var W3F_KEY = 'ab6728ba-7871-4730-ad51-83a13b5339db';   /* web3forms.com access key (safe to be public) */
 var UPDATED = window.BU_TEACHERS_UPDATED || 'December 2026';
 var WARN_FIT = 0.7, EMU = 9525, PW = 793.7;
 var $ = function(s,r){ return (r||document).querySelector(s); };
@@ -92,11 +93,13 @@ fbSend.onclick = function(){
   fbSend.disabled = true; fbMsg.textContent = 'Sending\u2026';
   var ctl = window.AbortController ? new AbortController() : null;
   var timer = setTimeout(function(){ if(ctl) ctl.abort(); }, 15000);
-  function viaFormSubmit(){
-    return fetch('https://formsubmit.co/ajax/' + REPORT_TO, { method:'POST', signal: ctl ? ctl.signal : undefined,
-      headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data) })
+  function viaWeb3Forms(){
+    var body = { access_key:W3F_KEY, subject:data._subject, from_name:'Cover Page Maker', Type:data.Type, message:text, Browser:data.Browser, botcheck:data._honey };
+    if(mail) body.email = mail;
+    return fetch('https://api.web3forms.com/submit', { method:'POST', signal: ctl ? ctl.signal : undefined,
+      headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(body) })
       .then(function(r){ return r.json(); })
-      .then(function(j){ if(String(j.success) !== 'true') throw new Error(j.message); });
+      .then(function(j){ if(!j.success) throw new Error(j.message); });
   }
   function viaScript(){
     return fetch(window.BU_REPORT_URL, { method:'POST', signal: ctl ? ctl.signal : undefined, headers:{'Content-Type':'text/plain'},
@@ -104,11 +107,11 @@ fbSend.onclick = function(){
       .then(function(r){ return r.json(); })
       .then(function(j){ if(!j.ok) throw new Error('not sent'); });
   }
-  (window.BU_REPORT_URL ? viaScript().catch(viaFormSubmit) : viaFormSubmit())
+  (window.BU_REPORT_URL ? viaScript().catch(viaWeb3Forms) : viaWeb3Forms())
     .then(function(){ fbText.value = ''; fbMsg.textContent = 'Sent. Thank you.'; })
     .catch(function(err){
       var why = String(err && err.message || '');
-      fbMsg.textContent = /activat/i.test(why) ? 'The form is not activated yet (site owner: open the activation email from FormSubmit). ' : 'Could not send. ';
+      fbMsg.textContent = 'Could not send. ';
       if(window.console) console.warn('Feedback not sent:', why);
       var a = document.createElement('a'); a.textContent = 'Email it instead';
       a.href = 'mailto:' + REPORT_TO + '?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(text);
