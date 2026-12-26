@@ -30,9 +30,20 @@ h2{margin:0 0 10px;font-size:15px;color:#1c1a5e}
 .bar{height:14px;border-radius:7px;background:#0a8f90}
 .num{text-align:right;font-weight:600}
 .cols{display:flex;align-items:flex-end;gap:3px;height:170px;overflow-x:auto}
-.col{flex:1 0 14px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:10px;color:#5d6578}
+.col{flex:1 0 14px;max-width:44px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:10px;color:#5d6578}
 .col i{display:block;width:100%;background:#1c1a5e;border-radius:3px 3px 0 0}
 .col span{white-space:nowrap;height:16px}
+#depts,#types{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:flex-start}
+.pie{width:170px;height:170px;border-radius:50%;margin:4px auto;flex:none}
+.rank{list-style:none;margin:0;padding:0;flex:1 1 260px;min-width:0}
+.rank li{margin:0 0 11px;font-size:13px}
+.rank .top{display:flex;align-items:baseline;gap:8px;margin-bottom:5px}
+.rank .no{width:22px;flex:none;font-weight:700;color:#5d6578}
+.rank .nm{flex:1;min-width:0}
+.rank .val{white-space:nowrap;font-weight:700}
+.rank .val em{font-style:normal;font-weight:500;color:#5d6578;margin-left:6px}
+.track{height:12px;border-radius:6px;background:#e8ecf4;margin-left:30px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:6px}
 #msg{padding:10px 0;color:#5d6578}
 footer{position:fixed;right:10px;bottom:10px;background:#fff;border:1px solid #dbe1ec;border-radius:10px;padding:8px 12px;font-size:12px;box-shadow:0 4px 14px rgba(23,32,58,.14)}
 </style>
@@ -62,7 +73,7 @@ footer{position:fixed;right:10px;bottom:10px;background:#fff;border:1px solid #d
 (function(){
 'use strict';
 var $ = function(id){ return document.getElementById(id); };
-var PERIODS = [['day','Today'],['week','This week'],['month','This month'],['year','This year'],['all','All time']];
+var PERIODS = [['day','Today'],['week','This week'],['month','This month'],['year','This year'],['all','Total']];
 var TYPE = {assignment:'Assignment',lab:'Lab Report',term:'Term Paper',project:'Project Report',casestudy:'Case Study',field:'Field Report',presentation:'Presentation',report:'Report',other:'Other'};
 var KIND = {pdf:'PDF',docx:'Word',print:'Print'};
 var rows = [], today = '', period = 'month';
@@ -93,11 +104,30 @@ function bars(id, m, label){
   }).join('') || 'No data yet';
   return keys.length ? label(keys[0]) : '-';
 }
+/* pie + ranked bars; the pie shows the top 7 and puts the rest together in grey */
+var COLORS = ['#2a78d6','#eb6834','#1baa7a','#eda100','#e87ba4','#008300','#4a3aa7'], REST = '#9aa3b5';
+function ranking(id, m, label){
+  var keys = Object.keys(m).sort(function(a,b){ return m[b] - m[a]; });
+  var total = keys.reduce(function(a,k){ return a + m[k]; }, 0);
+  if(!total){ $(id).innerHTML = 'No data yet'; return '-'; }
+  function color(i){ return i < COLORS.length ? COLORS[i] : REST; }
+  function pct(n){ var v = 100 * n / total; return (v > 0 && v < 1 ? '<1' : Math.round(v)) + '%'; }
+  var at = 0, stops = keys.map(function(k,i){
+    var from = at; at += 100 * m[k] / total;
+    return color(i) + ' ' + from + '% ' + at + '%';
+  });
+  var list = keys.map(function(k,i){
+    return '<li><div class="top"><span class="no">' + (i + 1) + '.</span><span class="nm">' + esc(label(k)) + '</span><span class="val">' + m[k] + '<em>' + pct(m[k]) + '</em></span></div>'
+      + '<div class="track"><i style="width:' + (100 * m[k] / total) + '%;background:' + color(i) + '"></i></div></li>';
+  }).join('');
+  $(id).innerHTML = '<div class="pie" role="img" aria-label="Pie chart; the numbers are listed beside it" style="background:conic-gradient(' + stops.join(',') + ')"></div><ol class="rank">' + list + '</ol>';
+  return label(keys[0]);
+}
 function render(){
   var from = start(), list = rows.filter(function(r){ return r[0] >= from && r[0] <= today; });
   $('total').textContent = list.reduce(function(a,r){ return a + Number(r[4]); }, 0);
-  $('topD').textContent = bars('depts', group(list, function(r){ return r[1]; }), deptName);
-  $('topT').textContent = bars('types', group(list, function(r){ return r[2]; }), function(k){ return TYPE[k] || k; });
+  $('topD').textContent = ranking('depts', group(list, function(r){ return r[1]; }), deptName);
+  $('topT').textContent = ranking('types', group(list, function(r){ return r[2]; }), function(k){ return TYPE[k] || k; });
   bars('kinds', group(list, function(r){ return r[3]; }), function(k){ return KIND[k] || k; });
   var monthly = period === 'year' || (period === 'all' && (utc(today) - utc(from)) / 864e5 > 62);
   var cut = monthly ? 7 : 10, m = group(list, function(r){ return r[0].slice(0,cut); }), keys = [];
