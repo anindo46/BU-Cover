@@ -92,18 +92,65 @@ fbSend.onclick = function(){
   fbSend.disabled = true; fbMsg.textContent = 'Sending\u2026';
   var ctl = window.AbortController ? new AbortController() : null;
   var timer = setTimeout(function(){ if(ctl) ctl.abort(); }, 15000);
-  fetch('https://formsubmit.co/ajax/' + REPORT_TO, { method:'POST', signal: ctl ? ctl.signal : undefined,
-    headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data) })
-    .then(function(r){ return r.json(); })
-    .then(function(j){ if(String(j.success) !== 'true') throw new Error(j.message); fbText.value = ''; fbMsg.textContent = 'Sent. Thank you.'; })
-    .catch(function(){
-      fbMsg.textContent = 'Could not send. ';
+  function viaFormSubmit(){
+    return fetch('https://formsubmit.co/ajax/' + REPORT_TO, { method:'POST', signal: ctl ? ctl.signal : undefined,
+      headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data) })
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(String(j.success) !== 'true') throw new Error(j.message); });
+  }
+  function viaScript(){
+    return fetch(window.BU_REPORT_URL, { method:'POST', signal: ctl ? ctl.signal : undefined, headers:{'Content-Type':'text/plain'},
+      body:JSON.stringify({ feedback:true, type:fbType.value, message:text, email:mail, browser:navigator.userAgent, honey:data._honey }) })
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(!j.ok) throw new Error('not sent'); });
+  }
+  (window.BU_REPORT_URL ? viaScript().catch(viaFormSubmit) : viaFormSubmit())
+    .then(function(){ fbText.value = ''; fbMsg.textContent = 'Sent. Thank you.'; })
+    .catch(function(err){
+      var why = String(err && err.message || '');
+      fbMsg.textContent = /activat/i.test(why) ? 'The form is not activated yet (site owner: open the activation email from FormSubmit). ' : 'Could not send. ';
+      if(window.console) console.warn('Feedback not sent:', why);
       var a = document.createElement('a'); a.textContent = 'Email it instead';
       a.href = 'mailto:' + REPORT_TO + '?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(text);
       fbMsg.appendChild(a);
     })
     .then(function(){ clearTimeout(timer); fbSend.disabled = false; });
 };
+
+/* ---------- usage report as a card over the page ---------- */
+st.textContent +=
+ '.rp-back{position:fixed;inset:0;z-index:80;background:rgba(23,32,58,.55);display:flex;align-items:center;justify-content:center;padding:14px}'+
+ '.rp{width:100%;max-width:760px;height:100%;max-height:820px;background:#eef1f7;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(10,14,40,.4);animation:rpin .22s ease-out}'+
+ '.rp-h{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#1c1a5e;color:#fff}'+
+ '.rp-h h2{margin:0;font-size:16px}'+
+ '.rp-x{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;background:#fff;color:#1c1a5e;font:600 14px var(--ui);padding:8px 16px 8px 12px;cursor:pointer;transition:transform .15s}'+
+ '.rp-x:hover{transform:translateX(-2px)}.rp-x:focus-visible{outline:3px solid #7fe0e1;outline-offset:2px}'+
+ '.rp-x svg{width:16px;height:16px}'+
+ '.rp iframe{flex:1;width:100%;border:0}'+
+ '@keyframes rpin{from{opacity:0;transform:translateY(16px) scale(.97)}}'+
+ '@media (prefers-reduced-motion:reduce){.rp{animation:none}}';
+var rp = null, rpLink = $('a[href="report.html"]');
+function openReport(){
+  if(rp) return;
+  rp = document.createElement('div'); rp.className = 'rp-back';
+  rp.innerHTML = '<div class="rp" role="dialog" aria-modal="true" aria-labelledby="rpH"><div class="rp-h">'
+    + '<button type="button" class="rp-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>Back</button>'
+    + '<h2 id="rpH">Usage Report</h2></div><iframe title="Usage report" src="report.html?embed=1"></iframe></div>';
+  rp.addEventListener('click', function(e){ if(e.target === rp || e.target.closest('.rp-x')) dismissReport(); });
+  document.body.appendChild(rp);
+  try{ history.pushState({ buReport:1 }, ''); }catch(e){}
+  $('.rp-x', rp).focus();
+}
+function removeReport(){ if(!rp) return; rp.remove(); rp = null; if(rpLink) rpLink.focus(); }
+/* going back through history lets the phone's Back button close the card too */
+function dismissReport(){ if(history.state && history.state.buReport) history.back(); else removeReport(); }
+if(rpLink) rpLink.addEventListener('click', function(e){
+  if(e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); openReport();
+});
+window.addEventListener('popstate', removeReport);
+window.addEventListener('message', function(e){ if(rp && e.data === 'bu-report-close') dismissReport(); });
+document.addEventListener('keydown', function(e){ if(rp && e.key === 'Escape') dismissReport(); });
 
 /* ---------- teacher directory notes ---------- */
 function note(text, cls){ var p = document.createElement('p'); p.className = 'tnote ' + (cls||''); p.textContent = text; return p; }

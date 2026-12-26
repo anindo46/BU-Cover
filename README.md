@@ -3,7 +3,7 @@ A4 cover pages for University of Barishal assignments, lab reports, term papers 
 Made by Anindo Paul Sourav.
 
 ## Deploy on GitHub Pages
-1. Create a repo, upload everything in this folder (index.html, data.js, assets/).
+1. Create a repo, upload everything in this folder (all the files and assets/).
 2. Settings > Pages > Deploy from branch > main / root.
 3. Open the link GitHub gives you.
 

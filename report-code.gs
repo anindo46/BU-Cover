@@ -8,6 +8,15 @@ function sheet_() {
 function doPost(e) {
   var d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return out_({ok: false}); }
+  if (d.feedback) {
+    var msg = String(d.message || '').slice(0, 2000);
+    if (d.honey || !msg) return out_({ok: false});
+    var opt = {};
+    if (/^\S+@\S+\.\S+$/.test(d.email)) opt.replyTo = String(d.email);
+    MailApp.sendEmail('anindo.glm@gmail.com', 'Cover Page Maker: ' + String(d.type).slice(0, 30),
+      msg + '\n\nBrowser: ' + String(d.browser).slice(0, 300), opt);
+    return out_({ok: true});
+  }
   if (!/^[A-Za-z0-9_-]{1,12}$/.test(d.dept) || !/^[a-z]{1,15}$/.test(d.type) || !/^(pdf|docx|print)$/.test(d.kind)) return out_({ok: false});
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);

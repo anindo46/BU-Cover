@@ -9,7 +9,13 @@
 body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:#eef1f7;color:#17203a}
 header{background:#1c1a5e;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 header h1{margin:0;font-size:18px}
-header a{color:#fff;font-size:14px}
+.back{display:inline-flex;align-items:center;gap:7px;color:#1c1a5e;background:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:8px 16px 8px 13px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.22);white-space:nowrap;transition:transform .15s}
+.back:hover{transform:translateX(-2px)}
+.back:focus-visible{outline:3px solid #7fe0e1;outline-offset:2px}
+.back svg{width:16px;height:16px}
+.embed header{display:none}
+.embed main{padding-bottom:16px}
+.embed footer{position:static;margin:0 14px 16px;text-align:center;box-shadow:none}
 main{max-width:900px;margin:0 auto;padding:16px 14px 90px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .tabs button{font:inherit;padding:8px 14px;border-radius:99px;border:1px solid #c9d1e0;background:#fff;cursor:pointer}
@@ -32,7 +38,8 @@ footer{position:fixed;right:10px;bottom:10px;background:#fff;border:1px solid #d
 </style>
 </head>
 <body>
-<header><h1>Usage Report</h1><a href="index.html">&larr; Back to Cover Page Maker</a></header>
+<script>if(/[?&]embed=1/.test(location.search)){ document.documentElement.className = 'embed'; document.addEventListener('keydown', function(e){ if(e.key === 'Escape') parent.postMessage('bu-report-close', '*'); }); }</script>
+<header><h1>Usage Report</h1><a class="back" href="index.html" title="Back to Cover Page Maker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>Back</a></header>
 <main>
   <div class="tabs" id="tabs"></div>
   <div id="msg" role="status">Loading...</div>
@@ -103,6 +110,7 @@ function render(){
   $('trend').innerHTML = keys.map(function(k,i){
     return '<div class="col" title="' + k + ': ' + (m[k] || 0) + '"><i style="height:' + (130 * (m[k] || 0) / max) + 'px"></i><span>' + (i % every ? '' : k.slice(monthly ? 5 : 8)) + '</span></div>';
   }).join('');
+  $('trend').scrollLeft = $('trend').scrollWidth; /* keep the latest days in view on phones */
   Array.prototype.forEach.call($('tabs').children, function(b){ b.setAttribute('aria-pressed', b.dataset.p === period); });
 }
 PERIODS.forEach(function(p){
@@ -110,11 +118,31 @@ PERIODS.forEach(function(p){
   b.onclick = function(){ period = p[0]; if(today) render(); };
   $('tabs').appendChild(b);
 });
-if(!window.BU_REPORT_URL){ $('msg').textContent = 'Report is not connected yet. Add the Apps Script URL in report.js.'; return; }
-fetch(window.BU_REPORT_URL, {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
-  if(!j.ok) throw new Error('bad response');
+function fromSheet(){
+  return fetch(window.BU_REPORT_URL, {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
+    if(!j.ok) throw new Error('bad response');
+    return j;
+  });
+}
+function fromDb(){
+  return fetch(window.BU_REPORT_DB + '.json', {cache:'no-store'}).then(function(r){
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function(o){
+    var list = [];
+    Object.keys(o || {}).forEach(function(day){
+      Object.keys(o[day]).forEach(function(k){ list.push([day].concat(k.split('~'), o[day][k])); });
+    });
+    return { rows: list, today: new Date(Date.now() + 6 * 3600000).toISOString().slice(0,10) };
+  });
+}
+(window.BU_REPORT_URL ? fromSheet() : fromDb()).then(function(j){
   rows = j.rows; today = j.today; $('msg').hidden = true; $('body').hidden = false; render();
-}).catch(function(){ $('msg').textContent = 'Could not load the report. Check the URL and that access is set to Anyone.'; });
+}).catch(function(e){
+  $('msg').textContent = window.BU_REPORT_URL ? 'Could not load the report. Check the URL and that access is set to Anyone.'
+    : /HTTP 40[13]/.test(e.message) ? 'The database is blocking the report. The site owner needs to allow "stats/report" in the Firebase rules.'
+    : 'Could not load the report. Check your internet connection and try again.';
+});
 })();
 </script>
 </body>
