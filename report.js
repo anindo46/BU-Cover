@@ -3,8 +3,8 @@
   'use strict';
   /* PASTE your Google Apps Script web app URL (ends with /exec) between the quotes */
   window.BU_REPORT_URL = '';
-  /* While the line above is empty, counts are kept in the same Firebase database as stats.js */
-  window.BU_REPORT_DB = 'https://anonymous-1ba39-default-rtdb.asia-southeast1.firebasedatabase.app/stats/report';
+  /* While the line above is empty, counts are kept in the bu-cover-report Firebase database */
+  window.BU_REPORT_DB = 'https://bu-cover-report-default-rtdb.asia-southeast1.firebasedatabase.app/stats/report';
 
   var TYPES = ['assignment','lab','term','project','casestudy','field','presentation','report','other'];
   function send(kind){
